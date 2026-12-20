@@ -35,6 +35,7 @@ h4{margin:18px 0 2px;font-size:15px;font-weight:600;color:var(--mute)}
 .plate i{width:26px;background:#1d4f9f;flex:none}
 .plate input{flex:1;min-width:0;border:0;background:none;outline:0;text-align:center;color:#14212e;font-weight:700;font-size:34px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .plate input::placeholder{color:#14212e;opacity:.35}
+.clear{flex:none;width:52px;border:0;background:none;color:#14212e;cursor:pointer;display:grid;place-items:center;outline-offset:-5px}.clear svg{width:24px;height:24px}.plate input:placeholder-shown~.clear{display:none}
 .btn{border:0;border-radius:10px;background:var(--blue);color:var(--blue-ink);font-weight:700;padding:0 26px;min-height:48px;cursor:pointer}
 #f .btn{font-size:19px;height:68px}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -43,6 +44,7 @@ h4{margin:18px 0 2px;font-size:15px;font-weight:600;color:var(--mute)}
 #shot{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px}
 #shot canvas{height:62px;max-width:100%;border-radius:6px;display:block}
 #shot p{margin:0;flex:1 1 220px}#shot .doubt{color:var(--warn);font-weight:700}
+#pick{display:flex;gap:10px;margin-top:10px}#pick .btn{flex:1;min-height:54px;padding:0 10px}
 .link{background:none;border:0;padding:6px 0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:15px}
 #msg{margin:12px 0 0;min-height:24px;color:var(--mute)}
 #msg.err{color:var(--bad);font-weight:600}
@@ -60,11 +62,8 @@ dt{font-size:14px;color:var(--mute)}
 dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .price{border-top:5px solid var(--plate);position:sticky;top:14px}
 .levi{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:8px 14px;text-align:center;text-decoration:none;font-size:17px}
-.price label{display:block;font-size:15px;margin:12px 0 4px}
-.price input,.price textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:9px 12px}
-.price input{font-size:21px;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.setup{margin-top:8px;border-radius:8px;background:var(--field);padding:12px 14px}.setup ol{margin:8px 0 12px;padding-inline-start:22px}.setup li{margin:6px 0}.setup a{color:var(--blue);font-weight:700}.setup .link{margin-inline-start:16px}
 .note{font-size:14px;color:var(--mute);margin:5px 0 0}
-#gap{margin:14px 0 0;border-radius:8px;padding:11px 13px;font-weight:700;background:var(--field)}
 ol.own{margin:0;padding:0;list-style:none}
 ol.own li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 ol.own li:first-child{border-top:0}
@@ -85,7 +84,6 @@ td .down,.note.down{color:var(--bad);font-weight:700}
 #saved .open{flex:1;min-width:0;background:none;border:0;text-align:right;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:6px 0}
 #saved b{font-size:17px}
 #saved bdi{font-variant-numeric:tabular-nums;color:var(--mute)}
-#saved .p{margin-inline-start:auto;font-weight:700}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.price{position:static;order:-1}}
 @media(max-width:520px){.plate{flex-basis:100%}#f .btn{flex:1 1 40%;height:54px;padding:0 12px}dl{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.wide{grid-column:1/-1}}
 </style>
@@ -94,12 +92,12 @@ td .down,.note.down{color:var(--bad);font-weight:700}
 <main>
   <h1>בדיקת רכב</h1>
   <form id="f" autocomplete="off">
-    <div class="plate"><i aria-hidden="true"></i><input id="q" inputmode="numeric" aria-label="מספר רכב" placeholder="12-345-67"></div>
+    <div class="plate"><i aria-hidden="true"></i><input id="q" inputmode="numeric" aria-label="מספר רכב" placeholder="12-345-67"><button class="clear" id="clear" type="button" aria-label="ניקוי" title="ניקוי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <button class="btn" id="go">בדיקה</button>
     <button class="btn cam" id="cam" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>צילום</span></button>
     <input type="file" id="camFile" accept="image/*" capture="environment" hidden><input type="file" id="picFile" accept="image/*" hidden>
   </form>
-  <button class="link" id="pic" type="button">קריאת המספר מתמונה שמורה</button>
+  <div id="pick" hidden><button class="btn" id="pickCam" type="button">לצלם עכשיו</button><button class="btn" id="pickPic" type="button">לבחור מהגלריה</button></div>
   <div id="shot" class="card" hidden></div>
   <p id="msg" role="status">הקלידו מספר רכב או צלמו את הלוחית.</p>
   <section id="res" hidden></section>
@@ -107,8 +105,7 @@ td .down,.note.down{color:var(--bad);font-weight:700}
 </main>
 <script>
 'use strict';
-/* Vehicle details come from the Ministry of Transport's open databases on data.gov.il.
-   The price-list value is typed in by the user from their own subscription; nothing is taken from the price-list site. */
+/* Vehicle details come from the Ministry of Transport's open databases on data.gov.il. Nothing is taken from the price-list site or app. */
 const API='https://data.gov.il/api/3/action/datastore_search';
 const DB={
   active:'053cea08-09bc-40ec-8f7a-156f0677aff3', extra:'0866573c-40cd-4ca8-91d2-9dd2d7a492e5',
@@ -128,6 +125,7 @@ const OTHER=[
 
 const $=id=>document.getElementById(id);
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props||{});e.append(...kids.filter(k=>k!==null&&k!==undefined&&k!==false));return e};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const digits=s=>String(s||'').replace(/\D/g,'');
 const plateFmt=n=>{n=digits(n);return n.length===8?n.replace(/(\d{3})(\d{2})(\d{3})/,'$1-$2-$3'):n.length===7?n.replace(/(\d{2})(\d{3})(\d{2})/,'$1-$2-$3'):n};
 const num=n=>Number(n).toLocaleString('he-IL');
@@ -154,7 +152,8 @@ async function query(id,filters,limit){
 // null means "could not check", which is never shown as "nothing found"
 const soft=p=>p.catch(()=>null);
 
-/* ---------- saved cars (kept only in this browser) ---------- */
+/* ---------- saved cars (kept only in this browser) ----------
+   Cars were saved by typing a price or a note. Those fields are gone, so nothing new is added; cars saved earlier stay listed, with their old data untouched. */
 const KEY='car-check-v1';
 let store={};
 // read again before every change, so a second open tab never erases what this one saved
@@ -203,13 +202,13 @@ function kmPanel(n,gov,start,historyFailed,missing,onChange){
 function renderSaved(){
   const list=Object.entries(store).sort((a,b)=>b[1].at-a[1].at);$('saved').hidden=!list.length;
   $('saved').querySelector('ul').replaceChildren(...list.map(([n,c])=>el('li',{className:'card'},
-    el('button',{className:'open',type:'button',onclick:()=>{$('q').value=plateFmt(n);hideShot();search(n);scrollTo({top:0})}},el('b',{textContent:c.title}),el('bdi',{textContent:plateFmt(n)}),c.list?el('span',{className:'p',textContent:'מחירון '+money(c.list)}):null),
-    el('button',{className:'link',type:'button',textContent:'מחיקה',ariaLabel:'מחיקת '+c.title+' '+plateFmt(n),onclick:()=>{if(!confirm('למחוק את '+c.title+' מהרשימה? המחירים וההערות יימחקו.'))return;load();delete store[n];persist();renderSaved();
-      const open=document.querySelector('.price');if(open&&open.dataset.n===n)open.replaceWith(pricePanel(n,c.title,open.np))}}))));
+    el('button',{className:'open',type:'button',onclick:()=>{$('q').value=plateFmt(n);hideShot();search(n);scrollTo({top:0})}},el('b',{textContent:c.title}),el('bdi',{textContent:plateFmt(n)})),
+    el('button',{className:'link',type:'button',textContent:'מחיקה',ariaLabel:'מחיקת '+c.title+' '+plateFmt(n),onclick:()=>{if(!confirm('למחוק את '+c.title+' מהרשימה?'))return;load();delete store[n];persist();renderSaved()}}))));
 }
 
 /* ---------- search ---------- */
 let run=0;
+const START=$('msg').textContent;
 const say=(t,err)=>{$('msg').textContent=t;$('msg').className=err?'err':''};
 async function search(raw){
   const n=digits(raw).replace(/^0+/,'');
@@ -233,8 +232,7 @@ async function search(raw){
     render({n,car,status,extra,history,owners,recall,model,np});
     const failed=[[history,'היסטוריה'],[owners,'בעלויות'],[recall,'ריקולים'],[model,'מפרט'],[extra,'וו גרירה'],[np,'מחיר כשהיה חדש']].filter(x=>x[0]===null).map(x=>x[1]);
     say(failed.length?'חלק מהמאגרים לא ענו ('+failed.join(', ')+'). אפשר ללחוץ שוב על בדיקה.':'הפרטים ממאגרי המידע הפתוחים של משרד התחבורה.',failed.length>0);
-  }catch(e){if(me===run)say(navigator.onLine===false?'אין חיבור לאינטרנט.':'המאגר של משרד התחבורה לא עונה כרגע, אז הרכב לא נבדק. נסו שוב בעוד רגע.',true);
-    if(me===run&&store[n]){$('res').replaceChildren(pricePanel(n,store[n].title,[]));$('res').hidden=false}}
+  }catch(e){if(me===run)say(navigator.onLine===false?'אין חיבור לאינטרנט.':'המאגר של משרד התחבורה לא עונה כרגע, אז הרכב לא נבדק. נסו שוב בעוד רגע.',true)}
   finally{if(me===run)$('go').disabled=false}
 }
 
@@ -269,44 +267,46 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
     own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map(o=>el('li',{},el('b',{textContent:o.baalut||'לא צוין'}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)})))):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':'אין היסטוריית בעלויות במאגר לרכב הזה.'),
     own.length?para((own.length===1?'בעלות אחת רשומה':own.length+' בעלויות רשומות')+(dealers&&own.length>1?', '+(dealers===1?'אחת':dealers)+' מהן של סוחר':'')+'. ייתכן שחסרות בעלויות ישנות, אז כדאי להשוות לרישיון הרכב.'):null);
   const rec=recall&&recall.length?section('ריקולים שלא בוצעו',...recall.map(r=>el('div',{className:'rec'},el('b',{textContent:[r.SUG_TAKALA,r.SUG_RECALL].filter(Boolean).join(' · ')}),el('p',{textContent:r.TEUR_TAKALA||''}),para('נפתח ב-'+dateFmt(r.TAARICH_PTICHA)+' · מספר '+r.RECALL_ID)))):null;
-  const on=v=>v===1||v==='1';
+  const on=v=>v===1||v==='1',newPrice=(np||[]).map(r=>+r.mehir).filter(x=>x>0),lo=Math.min(...newPrice),hi=Math.max(...newPrice);
   const safety=[['bakarat_yatzivut_ind','בקרת יציבות'],['matzlemat_reverse_ind','מצלמת רוורס'],['bakarat_stiya_menativ_ind','התראת סטייה מנתיב'],['nitur_merhak_milfanim_ind','ניטור מרחק מלפנים'],['bakarat_shyut_adaptivit_ind','בקרת שיוט אדפטיבית'],['zihuy_beshetah_nistar_ind','זיהוי בשטח מת'],['zihuy_holchey_regel_ind','זיהוי הולכי רגל'],['halon_bagg_ind','חלון גג'],['galgaley_sagsoget_kala_ind','חישוקי סגסוגת']].filter(([k])=>on(m[k])).map(x=>x[1]);
   const left=el('div',{className:'stack'},...[rec,kmCard,hist,
-    section('פרטי הרכב',facts([['יצרן',car.tozeret_nm],['דגם',name],['סוג רכב',car.sug_rechev_nm],['קוד דגם',car.degem_nm===name?'':car.degem_nm],['רמת גימור',car.ramat_gimur],['שנת ייצור',car.shnat_yitzur],['עלייה לכביש',dateFmt(car.moed_aliya_lakvish)],['צבע',car.tzeva_rechev],['מרכב',m.merkav],['דלתות',m.mispar_dlatot],['מושבים',m.mispar_moshavim],['מספר שלדה',car.misgeret||car.shilda||car.mispar_shilda]])),
+    section('פרטי הרכב',facts([['יצרן',car.tozeret_nm],['דגם',name],['סוג רכב',car.sug_rechev_nm],['קוד דגם',car.degem_nm===name?'':car.degem_nm],['רמת גימור',car.ramat_gimur],['שנת ייצור',car.shnat_yitzur],['עלייה לכביש',dateFmt(car.moed_aliya_lakvish)],['צבע',car.tzeva_rechev],['מחיר כשהיה חדש',np===null?'לא נבדק':newPrice.length?(lo===hi?money(lo):money(lo)+' עד '+money(hi)):''],['מרכב',m.merkav],['דלתות',m.mispar_dlatot],['מושבים',m.mispar_moshavim],['מספר שלדה',car.misgeret||car.shilda||car.mispar_shilda]])),
     section('מנוע ומפרט',facts([['סוג דלק',car.sug_delek_nm],['נפח מנוע',+(m.nefah_manoa||car.nefach_manoa)?num(m.nefah_manoa||car.nefach_manoa)+' סמ"ק':''],['כוח',+(m.koah_sus||car.hespek)?Math.round(m.koah_sus||car.hespek)+' כ"ס':''],['תיבת הילוכים',m.automatic_ind===undefined||m.automatic_ind===null?'':on(m.automatic_ind)?'אוטומטית':'ידנית'],['הנעה',m.hanaa_nm||car.hanaa_nm],['דגם מנוע',car.degem_manoa],['משקל כולל',+(m.mishkal_kolel||car.mishkal_kolel)?num(m.mishkal_kolel||car.mishkal_kolel)+' ק"ג':''],['צמיג קדמי',car.zmig_kidmi||car.mida_zmig_kidmi],['צמיג אחורי',car.zmig_ahori||car.mida_zmig_ahori],['וו גרירה',extra===null?'לא נבדק':ex.grira_nm||car.grira_nm],['כריות אוויר',m.mispar_kariot_avir],['קבוצת זיהום',+(m.kvutzat_zihum||car.kvutzat_zihum)||''],['קבוצת אגרה',m.kvuzat_agra_cd]]),model===null?para('מאגר המפרט לא ענה, אז חלק מהפרטים חסרים. נסו שוב.'):null,safety.length?para('אבזור לפי הדגם: '+safety.join(', ')+'.'):null),
     section('רישוי',facts([['טסט אחרון',dateFmt(car.mivchan_acharon_dt)],['תוקף רישיון',dateFmt(car.tokef_dt)],['סוג בעלות נוכחי',car.baalut]]))].filter(Boolean));
-  $('res').replaceChildren(head,el('div',{className:'cols'},left,pricePanel(n,title,np)));$('res').hidden=false;
+  $('res').replaceChildren(head,el('div',{className:'cols'},left,pricePanel(n)));$('res').hidden=false;
 }
 
-// Their app has no published link that accepts a plate number, so the number is copied and their app page is opened.
+// Their app has no published link that accepts a plate number, so the number is copied for pasting there.
 function copyText(t){const x=el('textarea',{value:t,readOnly:true});x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(x);x.select();x.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();
   if(ok)return Promise.resolve(true);return navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false)}
+// Levi Yitzhak publish no link that opens their app. On an iPhone, Apple's Shortcuts app can open any installed app, and a web page may run a
+// shortcut by its name, so after a one-time setup the button skips the store. LEVI_KEY: '' = store, 'setup' = instructions open, 'on' = shortcut.
+const LEVI_KEY='car-check-levi',SHORTCUT='מחירון';let leviMemory='';
+const leviMode=()=>{try{leviMemory=localStorage.getItem(LEVI_KEY)||''}catch(e){}return leviMemory};
+const leviSet=v=>{leviMemory=v;try{localStorage.setItem(LEVI_KEY,v)}catch(e){}};
 function leviApp(n){
-  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,android=/Android/.test(ua);
-  const href=ios?'itms-apps://apps.apple.com/il/app/id1478184705':android?'https://play.google.com/store/apps/details?id=com.levinew.app':'';
-  const open=ios?'פתח':'פתיחה';
-  const tip=el('p',{className:'note',role:'status',textContent:href?'המספר יועתק. בחנות לוחצים "'+open+'", ובאפליקציה של לוי יצחק מדביקים אותו.':'המחיר מופיע באפליקציה של לוי יצחק בטלפון.'});
-  const b=el(href?'a':'button',{className:'btn levi',textContent:href?'לבדיקת מחיר המחירון':'העתקת מספר הרכב',...(href?{href}:{type:'button'})});
-  b.addEventListener('click',()=>{copyText(n).then(ok=>{tip.className=ok?'note':'note bad';tip.textContent=ok?'המספר הועתק. '+(href?'בחנות לחצו "'+open+'", והדביקו אותו באפליקציה של לוי יצחק.':'אפשר להדביק אותו.'):'לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n)})});
-  return[b,tip];
+  const android=/Android/.test(navigator.userAgent),box=el('div');
+  const paint=()=>{
+    const mode=IOS?leviMode():'',direct=mode==='on',open=IOS?'פתח':'פתיחה';
+    const href=direct?'shortcuts://run-shortcut?name='+encodeURIComponent(SHORTCUT):IOS?'itms-apps://apps.apple.com/il/app/id1478184705':android?'https://play.google.com/store/apps/details?id=com.levinew.app':'';
+    const tip=el('p',{className:'note',role:'status',textContent:direct?'המספר יועתק והאפליקציה של לוי יצחק תיפתח. שם מדביקים אותו.':href?'המספר יועתק. בחנות לוחצים "'+open+'", ובאפליקציה של לוי יצחק מדביקים אותו.':'המחיר מופיע באפליקציה של לוי יצחק בטלפון.'});
+    const b=el(href?'a':'button',{className:'btn levi',textContent:href?'לבדיקת מחיר מחירון':'העתקת מספר הרכב',...(href?{href}:{type:'button'})});
+    b.addEventListener('click',()=>{copyText(n).then(ok=>{tip.className=ok?'note':'note bad';tip.textContent=ok?'המספר הועתק. '+(direct?'הדביקו אותו באפליקציה של לוי יצחק.':href?'בחנות לחצו "'+open+'", והדביקו אותו באפליקציה של לוי יצחק.':'אפשר להדביק אותו.'):'לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n)})});
+    const go=v=>()=>{leviSet(v);paint()},link=(t,v)=>el('button',{className:'link',type:'button',textContent:t,onclick:go(v)});
+    box.replaceChildren(b,tip);if(!IOS)return;
+    if(mode!=='setup'){box.append(link(direct?'לא נפתח? להגדרה מחדש':'להיכנס ישר, בלי לעבור בחנות','setup'));return}
+    const li=(...k)=>el('li',null,...k),B=t=>el('b',{textContent:t});
+    box.append(el('div',{className:'setup'},B('הגדרה חד-פעמית, כדקה'),el('ol',null,
+      li('לחצו כאן: ',el('a',{href:'shortcuts://create-shortcut',textContent:'פתיחת קיצור חדש'}),'. תיפתח האפליקציה "קיצורים" של אפל.'),
+      li('לחצו על ',B('הוסף פעולה'),', חפשו ',B('פתח יישום'),' ובחרו בזה.'),
+      li('בפעולה שנוספה לחצו על המילה ',B('יישום'),' ובחרו את ',B('לוי יצחק'),'.'),
+      li('למעלה לחצו על ',B('קיצור חדש'),', אחר כך על ',B('שינוי שם'),', והקלידו בדיוק: ',B(SHORTCUT),'.'),
+      li('לחצו על ',B('סיום'),', חזרו לכאן ולחצו על הכפתור הבא.')),
+      el('button',{className:'btn',type:'button',textContent:'סיימתי',onclick:go('on')}),link('לא עכשיו','')));
+  };
+  paint();return[box];
 }
-function pricePanel(n,title,np){
-  const s=store[n]||{};const field=(id,label,v)=>{const i=el('input',{id,inputMode:'numeric',placeholder:'₪',value:v?num(v):''});numeric(i,8,()=>save(id));return[el('label',{htmlFor:id,textContent:label}),i]};
-  const when=el('p',{className:'note'}),gap=el('p',{id:'gap',ariaLive:'polite'}),state=el('p',{className:'note',ariaLive:'polite'});
-  const A=field('list','מחיר מחירון (לוי יצחק)',s.list),B=field('ask','מחיר מבוקש',s.ask);
-  const note=el('textarea',{id:'note',rows:3,value:s.note||''});note.addEventListener('input',()=>save('note'));
-  const paint=()=>{const c=store[n]||{};const days=c.listAt?Math.floor((Date.now()-c.listAt)/864e5):0;
-    when.textContent=c.list?'הוזן ב-'+new Date(c.listAt).toLocaleDateString('he-IL')+(days>30?'. עבר יותר מחודש, כדאי לעדכן.':''):'הקלידו את המחיר שקיבלתם מלוי יצחק.';
-    gap.hidden=!(c.list&&c.ask);if(!gap.hidden){const d=c.ask-c.list,p=Math.abs(d/c.list*100).toFixed(1);gap.className=d>0?'bad':'ok';gap.textContent=d===0?'המחיר המבוקש זהה למחירון':'המבוקש '+(d>0?'גבוה':'נמוך')+' ב-'+money(Math.abs(d))+' מהמחירון ('+p+'%)'}};
-  const save=id=>{load();const c=store[n]=store[n]||{};c.title=title;c.at=Date.now();const l=+digits(A[1].value)||0;if(id==='list'&&l!==c.list)c.listAt=Date.now();c.list=l;c.ask=+digits(B[1].value)||0;c.note=note.value;
-    if(!c.list&&!c.ask&&!c.note.trim()){delete store[n];state.textContent=''}else state.textContent='נשמר במכשיר הזה';
-    const saved=persist();state.className=saved?'note':'note bad';if(!saved)state.textContent='השמירה נכשלה: הדפדפן חוסם שמירה מקומית';paint();renderSaved()};
-  const base=(np||[]).map(r=>+r.mehir).filter(x=>x>0);const lo=Math.min(...base),hi=Math.max(...base);
-  const box=el('section',{className:'card price'},el('h3',{textContent:'מחיר'}),...leviApp(n),...A,when,...B,gap,
-    np===null?para('מחיר כשהיה חדש: לא נבדק, המאגר לא ענה.'):base.length?el('p',{className:'note',textContent:'מחיר כשהיה חדש, לפי משרד התחבורה: '+(lo===hi?money(lo):money(lo)+' עד '+money(hi))}):null,
-    el('label',{htmlFor:'note',textContent:'הערות'}),note,state);
-  box.dataset.n=n;box.np=np;paint();return box;
-}
+const pricePanel=n=>el('section',{className:'card price'},...leviApp(n));
 
 /* ---------- reading a plate from a photo (everything runs on this device) ---------- */
 const READER=(()=>{
@@ -403,14 +403,16 @@ async function fromPhoto(file){
   search(o.text); // always searches by itself; a doubtful reading carries a warning next to the picture
 }
 for(const id of ['camFile','picFile'])$(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';fromPhoto(f)});
-// a computer has no camera app to open, so there the button picks a picture
+// iPhone and computer: one file input, and the iPhone itself asks whether to take a photo or pick one. Android may show only the gallery, so there the page asks.
 const phone=matchMedia('(pointer:coarse)').matches;
-if(!phone){$('cam').querySelector('span').textContent='קריאה מתמונה';$('pic').hidden=true}
-$('cam').onclick=()=>$(phone?'camFile':'picFile').click();$('pic').onclick=()=>$('picFile').click();
+if(!phone){$('cam').querySelector('span').textContent='קריאה מתמונה'}
+$('cam').onclick=()=>{if(phone&&!IOS)$('pick').hidden=!$('pick').hidden;else $('picFile').click()};
+$('pickCam').onclick=()=>{$('pick').hidden=true;$('camFile').click()};$('pickPic').onclick=()=>{$('pick').hidden=true;$('picFile').click()};
 addEventListener('paste',e=>{const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();fromPhoto(f)}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();fromPhoto(e.dataTransfer.files[0])});
 
 $('q').addEventListener('input',e=>{const d=digits(e.target.value);const end=e.target.selectionStart===e.target.value.length;e.target.value=end?plateFmt(d):e.target.value.replace(/[^\d-]/g,'')});
+$('clear').onclick=()=>{run++;$('go').disabled=false;$('q').value='';hideShot();$('res').hidden=true;$('res').replaceChildren();say(START);if(!phone)$('q').focus()};
 $('f').addEventListener('submit',e=>{e.preventDefault();$('q').value=plateFmt($('q').value);hideShot();search($('q').value)});
 renderSaved();if(!phone)$('q').focus();
 </script>

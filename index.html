@@ -61,6 +61,7 @@ h4{margin:18px 0 2px;font-size:15px;font-weight:600;color:var(--mute)}
 dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 18px}
 dt{font-size:14px;color:var(--mute)}
 dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.price .note a{color:var(--blue);font-weight:700}
 .price{border-top:5px solid var(--plate);position:sticky;top:14px}
 .levi{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:8px 14px;text-align:center;text-decoration:none;font-size:17px}
 .note{font-size:14px;color:var(--mute);margin:5px 0 0}
@@ -276,15 +277,19 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
   $('res').replaceChildren(head,el('div',{className:'cols'},left,pricePanel(n)));$('res').hidden=false;
 }
 
-// Their app has no published link that accepts a plate number, so the number is copied for pasting there.
+// Their app has no known link that accepts a plate number, so the number is copied for pasting there.
 function copyText(t){const x=el('textarea',{value:t,readOnly:true});x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(x);x.select();x.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();
   if(ok)return Promise.resolve(true);return navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false)}
+// leviios:// opens their app on an iPhone. It is not published: the user found it on 20.12.2026 by trying likely names, so an app update may change it.
 function leviApp(n){
-  const android=/Android/.test(navigator.userAgent),href=IOS?'itms-apps://apps.apple.com/il/app/id1478184705':android?'https://play.google.com/store/apps/details?id=com.levinew.app':'',open=IOS?'פתח':'פתיחה';
-  const tip=el('p',{className:'note',role:'status',textContent:href?'המספר יועתק. בחנות לוחצים "'+open+'", ובאפליקציה של לוי יצחק מדביקים אותו.':'המחיר מופיע באפליקציה של לוי יצחק בטלפון.'});
+  const android=/Android/.test(navigator.userAgent),href=IOS?'leviios://':android?'https://play.google.com/store/apps/details?id=com.levinew.app':'';
+  const tip=el('p',{className:'note',role:'status',textContent:IOS?'המספר יועתק ולוי יצחק תיפתח. שם מדביקים אותו.':android?'המספר יועתק. בחנות לוחצים "פתיחה", ובאפליקציה של לוי יצחק מדביקים אותו.':'המחיר מופיע באפליקציה של לוי יצחק בטלפון.'});
   const b=el(href?'a':'button',{className:'btn levi',textContent:href?'לבדיקת מחיר מחירון':'העתקת מספר הרכב',...(href?{href}:{type:'button'})});
-  b.addEventListener('click',()=>{copyText(n).then(ok=>{tip.className=ok?'note':'note bad';tip.textContent=ok?'המספר הועתק. '+(href?'בחנות לחצו "'+open+'", והדביקו אותו באפליקציה של לוי יצחק.':'אפשר להדביק אותו.'):'לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n)})});
-  return[b,tip];
+  // shown only when the app did not open, for example because it is not installed
+  const store=el('p',{className:'note',hidden:true},'לוי יצחק לא נפתחה? ',el('a',{href:'itms-apps://apps.apple.com/il/app/id1478184705',textContent:'לאפליקציה בחנות'}));
+  b.addEventListener('click',()=>{copyText(n).then(ok=>{tip.className=ok?'note':'note bad';tip.textContent=ok?'המספר הועתק. '+(IOS?'הדביקו אותו באפליקציה של לוי יצחק.':href?'בחנות לחצו "פתיחה", והדביקו אותו באפליקציה של לוי יצחק.':'אפשר להדביק אותו.'):'לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n).replace(/-/g,'\u2011')});
+    if(!IOS)return;let left=false;const gone=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',gone);setTimeout(()=>{document.removeEventListener('visibilitychange',gone);store.hidden=left||document.hidden},2500)});
+  return[b,tip,store];
 }
 const pricePanel=n=>el('section',{className:'card price'},...leviApp(n));
 

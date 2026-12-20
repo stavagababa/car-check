@@ -10,15 +10,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="בדיקת רכב">
-<meta name="theme-color" content="#e9edf1" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#10171e" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0a3570" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0a1828" media="(prefers-color-scheme:dark)">
 <title>בדיקת רכב</title>
 <style>
-:root{--bg:#e9edf1;--card:#fff;--ink:#14212e;--mute:#566676;--line:#d3dbe3;--blue:#1b4f8f;--blue-ink:#fff;--plate:#ffcb05;--ok:#17714a;--ok-bg:#dcf1e6;--bad:#a92a1d;--bad-bg:#fbe3df;--warn:#7d5200;--warn-bg:#fdedc8;--field:#f5f8fa;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10171e;--card:#1a242e;--ink:#e8eef4;--mute:#9db0c1;--line:#2f3d4a;--blue:#7db2f0;--blue-ink:#0d1a28;--ok:#7bd8ab;--ok-bg:#163629;--bad:#ff9d8f;--bad-bg:#432019;--warn:#f5ca6b;--warn-bg:#3c2f12;--field:#131c24;color-scheme:dark}}
+:root{--brand:#0e2a4d;--brand-2:#163b68;--top-mute:#b8c9de;--shadow:0 1px 2px rgba(14,42,77,.06),0 6px 18px rgba(14,42,77,.07);--bg:#eef2f6;--card:#fff;--ink:#132233;--mute:#5a6a7b;--line:#dde4eb;--blue:#1b4f8f;--blue-ink:#fff;--plate:#ffcb05;--ok:#17714a;--ok-bg:#dcf1e6;--bad:#a92a1d;--bad-bg:#fbe3df;--warn:#7d5200;--warn-bg:#fdedc8;--field:#f5f8fa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--brand:#0a1828;--brand-2:#10233a;--top-mute:#8fa6bf;--shadow:0 1px 2px rgba(0,0,0,.3);--bg:#0f161d;--card:#18222c;--ink:#e8eef4;--mute:#9db0c1;--line:#2f3d4a;--blue:#7db2f0;--blue-ink:#0d1a28;--ok:#7bd8ab;--ok-bg:#163629;--bad:#ff9d8f;--bad-bg:#432019;--warn:#f5ca6b;--warn-bg:#3c2f12;--field:#131c24;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 main{max-width:1080px;margin:0 auto;padding:24px 16px 60px}
@@ -29,7 +29,7 @@ h4{margin:18px 0 2px;font-size:15px;font-weight:600;color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 
 /* plate search */
-#f{display:flex;gap:10px;flex-wrap:wrap}
+#f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .plate{flex:1 1 280px;display:flex;direction:ltr;border:3px solid #14212e;border-radius:10px;overflow:hidden;background:var(--plate);height:68px}
 .plate:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 .plate i{width:26px;background:#1d4f9f;flex:none}
@@ -37,9 +37,9 @@ h4{margin:18px 0 2px;font-size:15px;font-weight:600;color:var(--mute)}
 .plate input::placeholder{color:#14212e;opacity:.35}
 .clear{flex:none;width:52px;border:0;background:none;color:#14212e;cursor:pointer;display:grid;place-items:center;outline-offset:-5px}.clear svg{width:24px;height:24px}.plate input:placeholder-shown~.clear{display:none}
 .btn{border:0;border-radius:10px;background:var(--blue);color:var(--blue-ink);font-weight:700;padding:0 26px;min-height:48px;cursor:pointer}
-#f .btn{font-size:19px;height:68px}
+#f .btn{font-size:19px;height:56px}
 .btn:disabled{opacity:.6;cursor:wait}
-#f .cam{background:var(--card);color:var(--blue);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;gap:9px}
+#f .cam{display:flex;align-items:center;justify-content:center;gap:9px}
 .cam{white-space:nowrap}.cam svg{width:26px;height:26px;flex:none}
 #shot{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px}
 #shot canvas{height:62px;max-width:100%;border-radius:6px;display:block}
@@ -66,14 +66,7 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mute);margin:5px 0 0}
 .price>.btn~.btn{margin-top:14px}
 .alt{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
-.yad2{flex-direction:column;line-height:1.3}.yad2 small{font-size:14px;font-weight:400}
-.calc{margin-top:12px;display:grid;gap:12px}
-.calc label{display:block;font-size:14px;color:var(--mute)}
-.calc input:not([type=range]),.calc select{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);padding:9px 12px;min-height:48px;font-size:17px;font-variant-numeric:tabular-nums}
-.calc input[type=range]{display:block;width:100%;height:34px;margin:2px 0 0;accent-color:var(--blue)}
-.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pay{border-radius:10px;background:var(--field);padding:12px 14px}.pay>b{display:block;font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}.pay p{margin:0}
-.pay dl{margin-top:8px;display:block}.pay dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.pay dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.yad2,.claims{flex-direction:column;line-height:1.3}.yad2 small,.claims small{font-size:14px;font-weight:400}.yad2 small span{display:block}
 ol.own{margin:0;padding:0;list-style:none}
 ol.own li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 ol.own li:first-child{border-top:0}
@@ -96,14 +89,59 @@ td .down,.note.down{color:var(--bad);font-weight:700}
 #saved bdi{font-variant-numeric:tabular-nums;color:var(--mute)}
 #saved .when{flex-basis:100%;font-size:14px;color:var(--mute)}
 #saved .foot{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}
+@media(max-width:900px){.plate{flex-basis:100%}#f .btn{flex:1 1 28%;padding:0 10px}}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.price{position:static;order:-1;max-height:none;overflow:visible}}
-@media(max-width:520px){.plate{flex-basis:100%}#f .btn{flex:1 1 28%;height:54px;padding:0 6px;font-size:18px}#f .cam{gap:6px}#f .cam svg{width:22px;height:22px}dl{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.wide{grid-column:1/-1}}
-@media(max-width:350px){#f .cam svg{display:none}.plate input{font-size:29px}}
+@media(max-width:520px){.plate{flex-basis:100%}#f .btn{flex:1 1 28%;height:46px;padding:0 6px;font-size:17px}#f .cam{gap:6px}#f .cam svg{width:22px;height:22px}dl{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.wide{grid-column:1/-1}}
+@media(max-width:359px){#f .cam svg{display:none}.plate input{font-size:26px;letter-spacing:.03em}.clear{width:40px}main{padding-left:12px;padding-right:12px}.search{padding:10px}}
+
+/* proposed look */
+:root{--on-bg:var(--ink);--on-bg-mute:var(--mute);--mark:var(--blue)}
+#saved>h3{color:var(--on-bg)}#saved .foot .link{color:var(--on-bg)}#saved>.note,footer{color:var(--on-bg-mute)!important}
+.top{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#fff;padding:16px 16px 52px}
+.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.22);flex:none}
+.top b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.top span{display:block;font-size:14px;color:var(--top-mute)}
+main{padding-top:0}
+.search{margin-top:-38px;padding:16px;box-shadow:0 2px 4px rgba(14,42,77,.08),0 12px 30px rgba(14,42,77,.12)}
+.search #msg{margin:12px 2px 0;font-size:15px}
+.card{border-color:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.card h3{display:flex;align-items:center;gap:9px;font-size:17px;margin-bottom:14px}
+.card h3::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--mark);flex:none}
+.btn{border-radius:10px;letter-spacing:-.005em}
+#f .btn:not(:disabled):active{transform:translateY(1px)}
+h2{font-size:28px;letter-spacing:-.01em}
+#res>.card:first-child{border-top:4px solid var(--blue)}
+.chips li{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px 5px 13px;font-size:14.5px}
+.chips li.ok::before,.chips li.bad::before,.chips li.warn::before{font-size:12px;font-weight:800;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--card);flex:none}
+.chips li.ok::before{content:"✓";background:var(--ok)}.chips li.bad::before{content:"!";background:var(--bad)}.chips li.warn::before{content:"!";background:var(--warn)}
+dt{font-size:13.5px}dd{font-size:16px}
+dl>div{border-bottom:1px solid var(--line);padding-bottom:8px}
+.price{border-top:4px solid var(--plate)}
+.price>h3{margin-bottom:12px}
+#intro{margin-top:16px}
+#intro h3{margin-bottom:4px}#intro p{margin:0 0 12px;color:var(--mute)}
+#intro ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#intro li{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;background:var(--field);border-radius:999px;padding:6px 13px 6px 12px;line-height:1.3}
+#intro svg{width:18px;height:18px;flex:none;color:var(--blue)}
+#msg:empty{display:none}
+#res:not([hidden])~#intro{display:none}
+#saved>h3{display:flex;align-items:center;gap:9px}#saved>h3::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--mark)}
+#saved li{border-radius:12px}
+footer{max-width:1080px;margin:0 auto;padding:10px 16px 16px;font-size:12px;line-height:1.4;color:var(--mute);text-align:center}
+footer p{margin:1px 0}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;width:100%}footer{width:100%;flex:none}
+@media(max-width:520px){.top{padding:14px 14px 50px}.search{padding:14px}.card{padding:16px}h2{font-size:25px}}
+/* light mode: a blue page with white cards */
+@media(prefers-color-scheme:light){:root{--brand:#0a3570;--brand-2:#0a3570;--top-mute:#c6dbf6;--bg:#1557ad;--card:#fff;--ink:#0f2440;--mute:#52647a;--line:#d9e3ef;--blue:#1557ad;--blue-ink:#fff;--field:#edf3fb;--on-bg:#fff;--on-bg-mute:#d3e3f8;--shadow:0 8px 24px rgba(0,25,70,.28);--mark:#1557ad}
+ body{background:linear-gradient(180deg,#0a3570 0,#1557ad 360px,#1a64c2 100%);min-height:100vh}.top{background:none;padding-bottom:18px}.search{margin-top:0}#saved .foot .link{color:#fff}#saved>h3::before{background:#fff}}
 </style>
 </head>
 <body>
+<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><b>בדיקת רכב</b><span>כל המידע על הרכב לפי מספר הרישוי</span></div></div></header>
 <main>
-  <h1>בדיקת רכב</h1>
+  <h1 hidden>בדיקת רכב</h1>
+  <div class="card search">
   <form id="f" autocomplete="off">
     <div class="plate"><i aria-hidden="true"></i><input id="q" inputmode="numeric" aria-label="מספר רכב" placeholder="12-345-67"><button class="clear" id="clear" type="button" aria-label="ניקוי" title="ניקוי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <button class="btn" id="go">בדיקה</button>
@@ -113,10 +151,18 @@ td .down,.note.down{color:var(--bad);font-weight:700}
   </form>
   <div id="pick" hidden><button class="btn" id="pickCam" type="button">לצלם עכשיו</button><button class="btn" id="pickPic" type="button">לבחור מהגלריה</button></div>
   <div id="shot" class="card" hidden></div>
-  <p id="msg" role="status">הקלידו מספר, צלמו את הלוחית או הדביקו תמונה מוואטסאפ.</p>
+  <p id="msg" role="status"></p>
+  </div>
   <section id="res" hidden></section>
+  <section id="intro" class="card"><h3>רוצים לדעת פרטים נוספים על הרכב?</h3><p>צלמו, הקלידו או הדביקו את מספר הרכב.</p><ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.9-4-5.7"/></svg>בעלויות</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg>קילומטראז'</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>ריקולים</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/></svg>מחירון ויד 2</li>
+  </ul></section>
   <section id="saved" hidden><h3>היסטוריית חיפושים</h3><ul></ul><div class="foot"><button class="link" id="allCars" type="button"></button><button class="link" id="wipe" type="button">מחיקת כל ההיסטוריה</button></div><p class="note">ההיסטוריה נשמרת רק במכשיר הזה.</p></section>
 </main>
+<footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p></footer>
 <script>
 'use strict';
 /* Vehicle details come from the Ministry of Transport's open databases on data.gov.il. Nothing is taken from the price-list site or app. */
@@ -257,7 +303,7 @@ async function search(raw){
     if(me!==run)return;
     render({n,car,status,extra,history,owners,recall,model,np});
     const failed=[[history,'היסטוריה'],[owners,'בעלויות'],[recall,'ריקולים'],[model,'מפרט'],[extra,'וו גרירה'],[np,'מחיר כשהיה חדש']].filter(x=>x[0]===null).map(x=>x[1]);
-    say(failed.length?'חלק מהמאגרים לא ענו ('+failed.join(', ')+'). אפשר ללחוץ שוב על בדיקה.':'הפרטים ממאגרי המידע הפתוחים של משרד התחבורה.',failed.length>0);
+    say(failed.length?'חלק מהמאגרים לא ענו ('+failed.join(', ')+'). אפשר ללחוץ שוב על בדיקה.':'',failed.length>0);
   }catch(e){if(me===run)say(navigator.onLine===false?'אין חיבור לאינטרנט.':'המאגר של משרד התחבורה לא עונה כרגע, אז הרכב לא נבדק. נסו שוב בעוד רגע.',true)}
   finally{if(me===run)$('go').disabled=false}
 }
@@ -308,11 +354,11 @@ function copyText(t){const x=el('textarea',{value:t,readOnly:true});x.style.cssT
 // leviios:// opens their app on an iPhone. It is not published: the user found it on 20.12.2026 by trying likely names, so an app update may change it.
 function leviApp(n){
   const android=/Android/.test(navigator.userAgent),href=IOS?'leviios://':android?'https://play.google.com/store/apps/details?id=com.levinew.app':'';
-  const tip=el('p',{className:'note',role:'status',textContent:IOS?'המספר יועתק ולוי יצחק תיפתח. שם מדביקים אותו.':android?'המספר יועתק. בחנות לוחצים "פתיחה", ובאפליקציה של לוי יצחק מדביקים אותו.':'המחיר מופיע באפליקציה של לוי יצחק בטלפון.'});
-  const b=el(href?'a':'button',{className:'btn levi',textContent:href?'מחירון לוי יצחק':'מחירון לוי יצחק: העתקת המספר',...(href?{href}:{type:'button'})});
+  const tip=el('p',{className:'note',role:'status',textContent:'נשאר לכם רק להדביק את מספר הרכב.'});
+  const b=el(href?'a':'button',{className:'btn levi',textContent:'מחירון לוי יצחק',...(href?{href}:{type:'button'})});
   // shown only when the app did not open, for example because it is not installed
   const store=el('p',{className:'note',hidden:true},'לוי יצחק לא נפתחה? ',el('a',{href:'itms-apps://apps.apple.com/il/app/id1478184705',textContent:'לאפליקציה בחנות'}));
-  b.addEventListener('click',()=>{copyText(n).then(ok=>{tip.className=ok?'note':'note bad';tip.textContent=ok?'המספר הועתק. '+(IOS?'הדביקו אותו באפליקציה של לוי יצחק.':href?'בחנות לחצו "פתיחה", והדביקו אותו באפליקציה של לוי יצחק.':'אפשר להדביק אותו.'):'לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n).replace(/-/g,'\u2011')});
+  b.addEventListener('click',()=>{copyText(n).then(ok=>{if(!ok){tip.className='note bad';tip.textContent='לא הצלחתי להעתיק. הקלידו את המספר ידנית: '+plateFmt(n).replace(/-/g,'\u2011')}});
     if(!IOS)return;let left=false;const gone=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',gone);setTimeout(()=>{document.removeEventListener('visibilitychange',gone);store.hidden=left||document.hidden},2500)});
   return[b,tip,store];
 }
@@ -337,43 +383,50 @@ function yad2Model(maker,model){
   if(first==='31'&&!old&&(!best||best.n<3)&&(m=s.match(/(?:^|[^A-Z])([ABCEGSVX])\s*\d{2,3}(?!\d)/))){const r=Y2[31].rows.find(r=>r.title===m[1]+'-class');best={maker:'31',ids:r.ids,title:r.title}}
   return best?{maker:best.maker,make:Y2[best.maker].t,model:best.ids,title:best.title,n:best.n||0}:{maker:ids,make:Y2[ids.split(',')[0]].t};
 }
+/* ---------- Yad2 versions: trim level and engine ---------- */
+// Yad2's list of versions, kept on our own site as short rows: id|trim|automatic|diesel|litres×10|hp|from year|to year.
+let versions;
+const loadVersions=()=>versions||(versions=fetch('yad2-versions.json').then(r=>r.ok?r.json():Promise.reject()).catch(()=>{versions=null;return null}));
+const trimKey=s=>String(s||'').toUpperCase().replace(/\b(4X2|4X4|AWD|FWD|4MATIC|HYBRID|HEV|PHEV|TURBO)\b/g,'').replace(/[^A-Z0-9א-ת+]/g,'');
+// Versions that fit the trim, engine size, power, gearbox, fuel and year. When it is not clear which one fits, none.
+function pickVersions(rows,c){
+  const trim=trimKey(c.trim),raw=String(c.trim||'').trim();if(!trim||!rows)return[];
+  const fit=rows.split(';').map(r=>{const [id,head,a,d,l,hp,y0,y1]=r.split('|');return{id,head,trim:trimKey(head),a,d,l:+l,hp:+hp,y0:+y0,y1:+y1}}).filter(s=>s.trim&&
+    (!s.hp||!c.hp||Math.abs(s.hp-c.hp)<=3)&&(!s.l||!c.cc||Math.abs(s.l*100-c.cc)<=60)&&(s.a===''||c.auto===null||+s.a===c.auto)&&(s.d===''||c.diesel===null||+s.d===c.diesel)&&(!s.y0||!c.year||c.year>=s.y0&&c.year<=s.y1));
+  // the same trim after a facelift, as in GLI and GLI FL, counts too
+  let hit=fit.filter(s=>s.trim===trim||s.trim.startsWith(trim)&&/^FL\d*$/.test(s.trim.slice(trim.length)));
+  if(!hit.length){
+    // the ministry adds words (ACTIVE GO SCREEN) or cuts the name after 12 letters (HYBRID COMFO)
+    const inside=fit.filter(s=>trim.startsWith(s.trim)||raw.length>=11&&trim.length>=4&&s.trim.startsWith(trim)),names=new Set(inside.map(s=>s.trim)),one=[...names][0];
+    // only when one name fits, and no longer name starts the same way (SHINE PK must not become Shine when Shine Pack exists)
+    hit=names.size===1&&!fit.some(s=>s.trim!==one&&s.trim.startsWith(one))?inside:[]}
+  return hit.length<=12?hit:[]}
 function yad2Link(car,m,status){
-  const at=p=>'https://www.yad2.co.il/vehicles/'+p,y=+car.shnat_yitzur,db=status?status[0]:'';let href=at('cars'),what='עמוד הרכבים הכללי';
+  const at=p=>'https://www.yad2.co.il/vehicles/'+p,y=+car.shnat_yitzur,db=status?status[0]:'',year=y>1900?', שנת '+y:'';let href=at('cars'),what='עמוד הרכבים הכללי',r=null;
   if(db.startsWith('bf9df4e2')){href=at('motorcycles');what='אופנועים'}
   else if(+(m.mishkal_kolel||car.mishkal_kolel)>3500){href=at('trucks');what='משאיות'}
-  else{const mk=car.tozeret_nm||m.tozar,nm=car.kinuy_mishari||m.kinuy_mishari;let r=yad2Model(mk,nm);
+  else{const mk=car.tozeret_nm||m.tozar,nm=car.kinuy_mishari||m.kinuy_mishari;r=yad2Model(mk,nm);
     // without a trade name there is only the model code, which counts when it spells out a real name
     if(!nm){const c=yad2Model(mk,car.degem_nm);if(c&&c.n>3)r=c}
     // some lists of cancelled vehicles mix in motorcycles, so there a maker alone is not enough
-    if(r&&(r.model||!/noRecall/.test(status&&status[3]))){href+='?manufacturer='+r.maker+(r.model?'&model='+r.model:'')+(y>1900?'&year='+y+'-'+y:'');what=(r.model?r.make+' '+r.title:'כל הדגמים של '+r.make)+(y>1900?', שנת '+y:'')}}
-  return el('a',{className:'btn levi alt yad2',href,target:'_blank',rel:'noopener noreferrer'},'חיפוש ביד 2',el('small',{textContent:what}))}
+    if(r&&(r.model||!/noRecall/.test(status&&status[3]))){href+='?manufacturer='+r.maker+(r.model?'&model='+r.model:'')+(y>1900?'&year='+y+'-'+y:'');what=(r.model?r.make+' '+r.title:'כל הדגמים של '+r.make)+year}else r=null}
+  const line=t=>el('span',{textContent:t}),small=el('small',{},line(what)),a=el('a',{className:'btn levi alt yad2',href,target:'_blank',rel:'noopener noreferrer'},'חיפוש ביד 2',small);
+  // then narrow it down to the trim level, or at least to the engine size
+  if(r&&r.model){const cc=+(m.nefah_manoa||car.nefach_manoa)||0,auto=m.automatic_ind,fuel=car.sug_delek_nm||m.sug_delek_nm;
+    const want={trim:car.ramat_gimur||m.ramat_gimur,cc,hp:+m.koah_sus||0,auto:auto===undefined||auto===null||auto===''?null:+auto,diesel:fuel?/דיזל/.test(fuel)?1:0:null,year:y>1900?y:0};
+    loadVersions().then(V=>{const rows=V&&r.model.split(',').map(x=>V[x]).filter(Boolean).join(';'),p=pickVersions(rows,want);
+      if(p.length){const v=p[0];a.href=href+'&subModel='+[...new Set(p.map(s=>s.id))].join(',');small.append(line('גימור \u2068'+v.head.replace(/^4X[24]\s+/i,'')+'\u2069'+(v.l?' · מנוע '+(v.l/10).toFixed(1):'')))}
+      else if(cc>=600){a.href=href+'&engineval='+(cc-40)+'-'+(cc+40);small.append(line('מנוע '+num(cc)+' סמ"ק'))}})}
+  return [a]}
 
-/* ---------- finance calculator ---------- */
-// Equal monthly payments with an optional lump sum at the end. The rate is an example for people to change, not an offer.
-const loan={months:60,rate:'11.75'};
-const monthly=(P,end,n,year)=>{const i=year/1200;return i?(P-end/(1+i)**n)*i/(1-(1+i)**-n):(P-end)/n};
-function calculator(){
-  const amount=ph=>el('input',{inputMode:'numeric',placeholder:ph,autocomplete:'off'}),slide=name=>el('input',{type:'range',min:0,max:0,step:500,value:0,disabled:true,ariaLabel:name});
-  const price=amount('למשל 100,000'),down=amount('0'),end=amount('0'),downS=slide('מקדמה'),endS=slide('תשלום בסוף התקופה');
-  const months=el('select',{},...[12,24,36,48,60,72,84].map(m=>el('option',{value:m,textContent:m+' ('+(m===12?'שנה':m===24?'שנתיים':m/12+' שנים')+')'})));months.value=loan.months;
-  const rate=el('input',{inputMode:'decimal',value:loan.rate,autocomplete:'off',maxLength:5}),out=el('div',{className:'pay',role:'status'}),val=i=>+digits(i.value);
-  const draw=()=>{
-    const P=val(price),D=val(down),E=val(end),L=P-D,n=+months.value,r=/^\d{1,2}([.,]\d*)?$/.test(rate.value.trim())?parseFloat(rate.value.replace(',','.')):NaN;loan.months=n;loan.rate=rate.value;
-    for(const [s,max,v] of [[downS,P,D],[endS,Math.max(0,L),E]]){s.max=max;s.disabled=!max;s.value=Math.min(v,max)}
-    const bad=!P?'הקלידו את מחיר הרכב, וההחזר החודשי יופיע כאן.':L<=0?'המקדמה מכסה את כל המחיר, אז אין צורך במימון.':E>L?'התשלום בסוף התקופה גבוה מסכום ההלוואה ('+money(L)+').':isNaN(r)?'הקלידו ריבית שנתית באחוזים, למשל 9.5.':'';
-    if(bad){out.replaceChildren(el('p',{textContent:bad}));return}
-    const M=monthly(L,E,n,r),all=M*n+E;
-    out.replaceChildren(el('p',{textContent:'החזר חודשי'}),el('b',{textContent:money(Math.round(M))}),el('dl',{},...[['סכום ההלוואה',L],['סך הריבית',all-L],['סך הכול לתשלום, כולל המקדמה',D+all]].map(([k,v])=>el('div',{},el('dt',{textContent:k}),el('dd',{textContent:money(Math.round(v))})))))};
-  for(const i of [price,down,end])numeric(i,7,draw);
-  for(const [s,i] of [[downS,down],[endS,end]])s.addEventListener('input',()=>{i.value=+s.value?num(s.value):'';draw()});
-  months.addEventListener('change',draw);rate.addEventListener('input',draw);draw();
-  const label=(t,...k)=>el('label',{},t,...k),box=el('div',{className:'calc',hidden:true},label('מחיר הרכב (₪)',price),el('div',{},label('מקדמה (₪)',down),downS),
-    el('div',{className:'two'},label('מספר חודשים',months),label('ריבית שנתית (%)',rate)),el('div',{},label('תשלום גדול בסוף התקופה, אם יש (₪)',end),endS),out,
-    para('הריבית כאן היא דוגמה. שנו אותה לפי ההצעה שקיבלתם. החישוב הוא הערכה בלבד, בלי עמלות והצמדה, ולא הצעת מימון.'));
-  const b=el('button',{className:'btn levi alt',type:'button',textContent:'מחשבון מימון לרכב',ariaExpanded:'false',onclick:()=>{box.hidden=!box.hidden;b.ariaExpanded=String(!box.hidden);if(!box.hidden){b.scrollIntoView({block:'start',behavior:'smooth'});if(!phone)price.focus({preventScroll:true})}}});
-  return[b,box]}
+/* ---------- insurance claims check ---------- */
+// The insurance companies' clearing house sells a report of past claims. Its site takes no plate in a link, so the number is copied for pasting there.
+function claimsCheck(n){
+  const b=el('a',{className:'btn levi alt claims',href:'https://infocar.co.il/',target:'_blank',rel:'noopener noreferrer'},'בדיקת סליקה',el('small',{textContent:'היסטוריית תביעות ביטוח'}));
+  b.addEventListener('click',()=>{copyText(n)});
+  return[b]}
 
-const pricePanel=(n,yad2)=>el('section',{className:'card price'},...leviApp(n),yad2,...calculator());
+const pricePanel=(n,yad2)=>el('section',{className:'card price'},el('h3',{textContent:'לפני שקונים'}),...leviApp(n),...yad2,...claimsCheck(n));
 
 /* ---------- reading a plate from a photo (everything runs on this device) ---------- */
 const READER=(()=>{
@@ -472,7 +525,7 @@ async function fromPhoto(file){
 for(const id of ['camFile','picFile'])$(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';fromPhoto(f)});
 // iPhone and computer: one file input, and the iPhone itself asks whether to take a photo or pick one. Android may show only the gallery, so there the page asks.
 const phone=matchMedia('(pointer:coarse)').matches;
-if(!phone){$('cam').querySelector('span').textContent='קריאה מתמונה'}
+if(!phone){$('cam').querySelector('span').textContent='העלאת תמונה'}
 $('cam').onclick=()=>{if(phone&&!IOS)$('pick').hidden=!$('pick').hidden;else $('picFile').click()};
 $('pickCam').onclick=()=>{$('pick').hidden=true;$('camFile').click()};$('pickPic').onclick=()=>{$('pick').hidden=true;$('picFile').click()};
 /* An iPhone web app cannot appear in the share list, so a picture from WhatsApp is copied there and pasted here with one button.

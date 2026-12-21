@@ -137,10 +137,10 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{
 @media(prefers-color-scheme:light){:root{--brand:#0a3570;--brand-2:#0a3570;--top-mute:#c6dbf6;--bg:#1557ad;--card:#fff;--ink:#0f2440;--mute:#52647a;--line:#d9e3ef;--blue:#1557ad;--blue-ink:#fff;--field:#edf3fb;--on-bg:#fff;--on-bg-mute:#d3e3f8;--shadow:0 8px 24px rgba(0,25,70,.28);--mark:#1557ad}
  body{background:linear-gradient(180deg,#0a3570 0,#1557ad 360px,#1a64c2 100%);min-height:100vh}.top{background:none;padding-bottom:18px}.search{margin-top:0}#saved .foot .link{color:#fff}#saved>h3::before{background:#fff}}
 /* iPhone: keep clear of the status bar, the camera cut-out and the home bar */
-.top{padding-top:calc(16px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*18)}
-@media(max-width:520px){.top{padding-top:calc(14px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*20)}}
+.top{padding-top:calc(16px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*48)}
+@media(max-width:520px){.top{padding-top:calc(14px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*50)}}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(16px + env(safe-area-inset-bottom) + min(env(safe-area-inset-bottom),1px)*30)}
 /* mileage fields alike */
 .add input{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:48px;min-height:48px;margin:3px 0 0;padding:0 12px;border:1px solid var(--line);border-radius:8px;background-color:var(--field);color:var(--ink);font-size:16px;line-height:46px;text-align:right;direction:rtl}
 .add input::placeholder{color:var(--mute);opacity:1}
@@ -148,6 +148,12 @@ footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .add input::-webkit-datetime-edit{padding:0}
 /* iPhone: the strip under the clock takes the page's base colour */
 html{background-color:var(--brand)}
+/* start page on one screen */
+main:has(#saved:not([hidden])) #intro{display:none}
+main{padding-bottom:16px}
+#saved{margin-top:18px}#saved li{padding:3px 14px}#saved .open{padding:5px 0}#saved ul{gap:7px}#saved>h3{margin-bottom:10px}
+html,body{overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@ function remember(n,title){
   store[n]={...c,title,at:now,times:[now,...(now-t[0]<6e4?t.slice(1):t)].slice(0,20)};
   for(const [k] of Object.entries(store).sort((a,b)=>b[1].at-a[1].at).slice(300))delete store[k];
   persist();renderSaved()}
-let showAll=false;const SHOW=6;
+let showAll=false;const SHOW=3;
 function renderSaved(){
   const list=Object.entries(store).sort((a,b)=>b[1].at-a[1].at);$('saved').hidden=!list.length;
   $('allCars').hidden=list.length<=SHOW;$('allCars').textContent=showAll?'להציג פחות':'לכל הרכבים ('+list.length+')';

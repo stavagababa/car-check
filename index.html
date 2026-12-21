@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>if(navigator.standalone===true)document.documentElement.classList.add('app')</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="בדיקת רכב">
 <meta name="theme-color" content="#0a3570" media="(prefers-color-scheme:light)">
@@ -154,6 +155,8 @@ main{padding-bottom:16px}
 #saved{margin-top:18px}#saved li{padding:3px 14px}#saved .open{padding:5px 0}#saved ul{gap:7px}#saved>h3{margin-bottom:10px}
 html,body{overscroll-behavior:none}
 body{min-height:100vh;min-height:100dvh}
+/* iPhone home-screen app: the title stays clear of the blur at the top (same place as before when the phone reports a top inset) */
+html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*16)}
 </style>
 </head>
 <body>

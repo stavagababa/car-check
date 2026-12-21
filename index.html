@@ -137,8 +137,8 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{
 @media(prefers-color-scheme:light){:root{--brand:#0a3570;--brand-2:#0a3570;--top-mute:#c6dbf6;--bg:#1557ad;--card:#fff;--ink:#0f2440;--mute:#52647a;--line:#d9e3ef;--blue:#1557ad;--blue-ink:#fff;--field:#edf3fb;--on-bg:#fff;--on-bg-mute:#d3e3f8;--shadow:0 8px 24px rgba(0,25,70,.28);--mark:#1557ad}
  body{background:linear-gradient(180deg,#0a3570 0,#1557ad 360px,#1a64c2 100%);min-height:100vh}.top{background:none;padding-bottom:18px}.search{margin-top:0}#saved .foot .link{color:#fff}#saved>h3::before{background:#fff}}
 /* iPhone: keep clear of the status bar, the camera cut-out and the home bar */
-.top{padding-top:max(16px,calc(env(safe-area-inset-top) + 26px))}
-@media(max-width:520px){.top{padding-top:max(14px,calc(env(safe-area-inset-top) + 26px))}}
+.top{padding-top:calc(16px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*18)}
+@media(max-width:520px){.top{padding-top:calc(14px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*20)}}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 /* mileage fields alike */
@@ -146,6 +146,8 @@ footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .add input::placeholder{color:var(--mute);opacity:1}
 .add input::-webkit-date-and-time-value{text-align:right;margin:0}
 .add input::-webkit-datetime-edit{padding:0}
+/* iPhone: the strip under the clock takes the page's base colour */
+html{background-color:var(--brand)}
 </style>
 </head>
 <body>

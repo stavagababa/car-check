@@ -533,15 +533,23 @@ const READER=(()=>{
       for(const a of rs)for(const b of rs){if(a===b||a.d.length+b.d.length<7||a.d.length+b.d.length>8||a.d.length<3||b.d.length<2)continue;const ca=(a.d[0].x+a.d[a.d.length-1].x)/2,cb=(b.d[0].x+b.d[b.d.length-1].x)/2,dy=b.d[0].y-a.d[0].y;if(Math.abs(a.hh-b.hh)<a.hh*.2&&dy>a.hh*1.05&&dy<a.hh*2&&Math.abs(ca-cb)<a.hh*1.3)add([...a.d,...b.d],a.hh,a.sl,true)}
     }};
   const draw=(src,x,y,w,h,W2,H2)=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;const k=c.getContext('2d',{willReadFrequently:true});k.imageSmoothingQuality='high';k.drawImage(src,x,y,w,h,0,0,W2,H2);return k.getImageData(0,0,W2,H2).data};
+  // the same for a slanted area: centre, size and angle of the plate
+  const drawTurned=(src,cx,cy,a,k,W2,H2)=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;const t=c.getContext('2d',{willReadFrequently:true});t.imageSmoothingQuality='high';t.translate(W2/2,H2/2);t.rotate(-a);t.scale(k,k);t.translate(-cx,-cy);t.drawImage(src,0,0);return t.getImageData(0,0,W2,H2).data};
   const patches=(src,sw,sh)=>{const k=Math.min(1,640/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k),px=draw(src,0,0,sw,sh,w,h),m=new Uint8Array(w*h);
     for(let i=0;i<m.length;i++){const R=px[i*4],G=px[i*4+1],B=px[i*4+2];if(R>70&&R>=G*.88&&G>B*1.35&&G>R*.55)m[i]=1}
-    const out=[],st=[];for(let i=0;i<m.length;i++){if(m[i]!==1)continue;let a=0,x0=w,x1=0,y0=h,y1=0;st.push(i);m[i]=2;while(st.length){const p=st.pop(),x=p%w,y=(p/w)|0;a++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    const out=[],slant=[],st=[];for(let i=0;i<m.length;i++){if(m[i]!==1)continue;let a=0,sx=0,sy=0,xx=0,yy=0,xy=0,x0=w,x1=0,y0=h,y1=0;st.push(i);m[i]=2;while(st.length){const p=st.pop(),x=p%w,y=(p/w)|0;a++;sx+=x;sy+=y;xx+=x*x;yy+=y*y;xy+=x*y;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
         for(let u=-1;u<2;u++)for(let v=-2;v<3;v++){const X=x+v,Y=y+u;if(X>=0&&Y>=0&&X<w&&Y<h&&m[Y*w+X]===1){m[Y*w+X]=2;st.push(Y*w+X)}}}
-      const bw=x1-x0+1,bh=y1-y0+1;if(bw>=14&&bh>=4&&bw>bh*1.05&&bw<bh*9&&a>bw*bh*.3)out.push({x:x0/k,y:y0/k,w:bw/k,h:bh/k,s:a})}
-    return out.sort((a,b)=>b.s-a.s).slice(0,8)};
+      const bw=x1-x0+1,bh=y1-y0+1,cx=sx/a,cy=sy/a,A=xx/a-cx*cx,B=yy/a-cy*cy,C=xy/a-cx*cy,q=Math.hypot((A-B)/2,C),L=Math.sqrt(12*((A+B)/2+q)+1),H=Math.sqrt(12*Math.max(0,(A+B)/2-q)+1),ang=Math.atan2(2*C,A-B)/2;
+      const plain=bw>=14&&bh>=4&&bw>bh*1.05&&bw<bh*9&&a>bw*bh*.3,tilt=L>=22&&L>H*1.9&&L<H*9&&a>L*H*.35&&Math.abs(ang)>.2&&Math.abs(ang)<1.15?{cx:(cx+.5)/k,cy:(cy+.5)/k,L:L/k,H:H/k,a:ang}:null;
+      const like=tilt?L>H*2.2&&L<H*7&&a>L*H*.45:bw>bh*1.8&&bw<bh*7&&a>bw*bh*.45;
+      if(plain)out.push({x:x0/k,y:y0/k,w:bw/k,h:bh/k,s:a,tilt,like});else if(tilt)slant.push({x:x0/k,y:y0/k,w:bw/k,h:bh/k,s:a,tilt,like,only:true})}
+    const big=(a,b)=>b.s-a.s;const first=p=>p.like&&p.tilt&&Math.abs(p.tilt.a)>.3?0:1;return[...out.sort(big).slice(0,8),...slant.sort(big).slice(0,3)].sort((a,b)=>first(a)-first(b))};
   // photo -> {text, sure, box}; every reading votes
   const photo=src=>{const found=[],t0=performance.now(),sw=src.width,sh=src.height,big=Math.max(sw,sh);
     const part=(x,y,w,h,k)=>{const W2=Math.max(40,Math.round(w*k)),H2=Math.max(24,Math.round(h*k)),f=[];read(draw(src,x,y,w,h,W2,H2),W2,H2,f);for(const q of f){q.box={x:(x+q.box.x*w)/sw,y:(y+q.box.y*h)/sh,r:(x+q.box.r*w)/sw,b:(y+q.box.b*h)/sh};found.push(q)}};
+    const turned=(t,k)=>{const W2=Math.round(t.L*1.3*k),H2=Math.round(t.H*2.1*k),f=[];if(W2<40||H2<16)return;read(drawTurned(src,t.cx,t.cy,t.a,k,W2,H2),W2,H2,f);const co=Math.cos(t.a),si=Math.sin(t.a);
+      // the frame is kept as centre and size along the plate, plus the angle
+      for(const q of f){const b=q.box,u=((b.x+b.r)/2-.5)*W2/k,v=((b.y+b.b)/2-.5)*H2/k,X=t.cx+u*co-v*si,Y=t.cy+u*si+v*co,w=(b.r-b.x)*W2/k,h=(b.b-b.y)*H2/k;q.box={x:(X-w/2)/sw,y:(Y-h/2)/sh,r:(X+w/2)/sw,b:(Y+h/2)/sh,a:t.a};found.push(q)}};
     const pick=()=>{const by={};for(const f of found){const e=by[f.text]??={text:f.text,best:f,n:0};e.n++;if(f.score>e.best.score)e.best=f}
       const l=Object.values(by).map(e=>({...e,total:e.best.score+Math.min(e.n-1,4)*.35+Math.min(1.5,(e.best.box.r-e.best.box.x)*4)})).sort((a,b)=>b.total-a.total);if(!l.length)return null;
       // all readings of the same plate are averaged digit by digit, so one blurred "1" cannot pass as a sure "7"
@@ -554,7 +562,10 @@ const READER=(()=>{
       return{text,sure,box:f.box,dbg:{n:same.length,total:a.total,min:low,y:f.yellow,sp:f.sp,two:f.two,next:l.slice(1,4).map(e=>e.text+':'+e.total.toFixed(2)+':'+e.n)}}};
     let a=null;const ps=patches(src,sw,sh);
     // stop at a sure reading only if no other yellow area is about as wide: the photographed car beats cars behind it
-    for(const[i,p]of ps.entries()){if(performance.now()-t0>5000)break;const mx=p.w*.12,my=p.h*.35,x=Math.max(0,p.x-mx),y=Math.max(0,p.y-my),w=Math.min(sw-x,p.w+2*mx),h=Math.min(sh-y,p.h+2*my);for(const t of[640,420])part(x,y,w,h,Math.min(5,t/w));a=pick();if(a&&a.sure&&!ps.some((q,j)=>j>i&&q.w>(a.box.r-a.box.x)*sw*.8))return a}
+    for(const[i,p]of ps.entries()){if(performance.now()-t0>5000)break;const mx=p.w*.12,my=p.h*.35,x=Math.max(0,p.x-mx),y=Math.max(0,p.y-my),w=Math.min(sw-x,p.w+2*mx),h=Math.min(sh-y,p.h+2*my);const plain=()=>{if(!p.only)for(const t of[640,420])part(x,y,w,h,Math.min(5,t/w))},turn=()=>{if(p.tilt)for(const t of[640,420])turned(p.tilt,Math.min(5,t/(p.tilt.L*1.3)))},order=p.tilt&&Math.abs(p.tilt.a)>.3?[turn,plain]:[plain,turn];
+      order[0]();a=pick();if(!(a&&a.sure)){order[1]();a=pick()}
+      // a slanted plate read for sure: only another plate-shaped area that is wider can still beat it
+      if(a&&a.sure&&a.box.a&&!ps.some((q,j)=>j>i&&q.like&&(q.tilt?q.tilt.L:q.w)>(a.box.r-a.box.x)*sw*.8))return a;if(a&&a.sure&&!ps.some((q,j)=>j>i&&!q.only&&q.w>(a.box.r-a.box.x)*sw*.8))return a}
     if(a&&a.sure)return a;
     for(const s of[1400,900,2200,560]){if(s>big*1.3&&s!==560||performance.now()-t0>4000)continue;part(0,0,sw,sh,Math.min(1.3,s/big));a=pick();if(a&&a.sure)return a}
     return a};
@@ -572,7 +583,8 @@ async function fromPhoto(file){
   catch(e){say('לא הצלחתי לפתוח את התמונה. נסו לצלם שוב.',true);return}
   finally{URL.revokeObjectURL(url);$('go').disabled=false;$('cam').disabled=false}
   if(!o){say('לא מצאתי מספר רכב בתמונה. צלמו מקרוב וישר מול הלוחית, או הקלידו את המספר.',true);return}
-  const b=o.box,w0=im.naturalWidth,h0=im.naturalHeight,x=Math.max(0,b.x*w0),y=Math.max(0,b.y*h0),w=Math.min(w0,b.r*w0)-x,h=Math.min(h0,b.b*h0)-y,c=el('canvas',{height:124,width:Math.max(1,Math.round(124*w/h))});c.getContext('2d').drawImage(im,x,y,w,h,0,0,c.width,c.height);c.setAttribute('role','img');c.setAttribute('aria-label','הלוחית מהתמונה');
+  const b=o.box,w0=im.naturalWidth,h0=im.naturalHeight,x=Math.max(0,b.x*w0),y=Math.max(0,b.y*h0),w=Math.min(w0,b.r*w0)-x,h=Math.min(h0,b.b*h0)-y,c=el('canvas',{height:124,width:Math.max(1,Math.round(124*w/h))}),t=c.getContext('2d');
+  if(b.a){t.translate(c.width/2,62);t.rotate(-b.a);t.scale(124/h,124/h);t.translate(-(b.x+b.r)/2*w0,-(b.y+b.b)/2*h0);t.drawImage(im,0,0)}else t.drawImage(im,x,y,w,h,0,0,c.width,c.height);c.setAttribute('role','img');c.setAttribute('aria-label','הלוחית מהתמונה');
   $('shot').replaceChildren(c,el('p',{className:o.sure?'':'doubt',textContent:o.sure?'זה המספר שקראתי מהתמונה. אם הוא לא זהה ללוחית, תקנו אותו ולחצו בדיקה.':'לא בטוח שקראתי נכון, אז השוו ללוחית. אם המספר שונה, תקנו אותו ולחצו בדיקה.'}));$('shot').hidden=false;
   $('q').value=plateFmt(o.text);
   search(o.text); // always searches by itself; a doubtful reading carries a warning next to the picture

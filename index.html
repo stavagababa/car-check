@@ -631,6 +631,20 @@ function showInst(){
   $('instGo').hidden=!installEv;$('inst').hidden=false}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showInst()});
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
+/* ---------- counting installs ---------- */
+// One line per device, once: "installed" when opened from the home screen, "opened" in a browser. Only the kind of device is sent, never a name, a plate or an identifier.
+const COUNTED='car-check-count-v1',COUNT={app:['1FAIpQLSe1dbOuWot3He9q8n98hSSkDq-aRIvRZ-ilogM4k8bBW3wLGg','entry.1101609680'],open:['1FAIpQLSfv5SiAE_rXmRQzphey4CIZRaWv4S6_KlhBp58yrFU_Vrs4kw','entry.486341720']};
+async function countOnce(kind){
+  if(location.hostname!=='stavagababa.github.io'||navigator.webdriver)return; // copies and automatic tests are not people
+  const done=()=>JSON.parse(localStorage.getItem(COUNTED))||{};
+  try{const d=done();if(d[kind]||kind==='open'&&d.app)return;
+    localStorage.setItem(COUNTED,JSON.stringify({...d,[kind]:1})); // marked first, so a device that cannot remember is not counted again and again
+    const [form,entry]=COUNT[kind];
+    try{await fetch('https://docs.google.com/forms/d/e/'+form+'/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:new URLSearchParams({[entry]:IOS?'אייפון':ANDROID?'אנדרואיד':'מחשב'})})}
+    catch(e){const b=done();delete b[kind];localStorage.setItem(COUNTED,JSON.stringify(b))} // no network: try again next time
+  }catch(e){}}
+setTimeout(()=>countOnce(INSTALLED?'app':'open'),2500);
+addEventListener('appinstalled',()=>countOnce('app'));
 $('instGo').onclick=async()=>{const e=installEv;if(!e)return;installEv=null;$('inst').hidden=true;e.prompt();const r=await e.userChoice.catch(()=>null);if(!r||r.outcome!=='accepted')localStorage.setItem(INST,Date.now())};
 $('instX').onclick=()=>{$('inst').hidden=true;localStorage.setItem(INST,Date.now())};
 showInst();

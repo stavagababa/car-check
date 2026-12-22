@@ -670,6 +670,23 @@ async function countOnce(kind){
   }catch(e){}}
 setTimeout(()=>countOnce(INSTALLED?'app':'open'),2500);
 addEventListener('appinstalled',()=>countOnce('app'));
+/* ---------- counting openings per day ---------- */
+// An opening is a load, or a return after more than 5 minutes away. Only the date is sent: once per opening, once per device per day, and once more if the device was here on an earlier day.
+const VISITS='car-check-visits-v1',DAILY=['1FAIpQLScaB5432baGB8p012WRGkkTX8Wd819Op3IMRYJ8MyHEPlDI8w','entry.925278526','entry.1141892895','entry.285538422'];let visitReady=false;
+async function countVisit(){
+  if(location.hostname!=='stavagababa.github.io'||navigator.webdriver||document.visibilityState!=='visible')return;
+  try{const v=JSON.parse(localStorage.getItem(VISITS))||{},now=Date.now(),day=new Date().toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem'});
+    const again=now-(v.last||0)>3e5,first=v.day!==day,back=first&&(v.day?true:v.old===1);
+    localStorage.setItem(VISITS,JSON.stringify({...v,last:now,...(again?{day}:{})})); // marked first, so a device that cannot remember is not counted again and again
+    if(!again)return;
+    const [form,all,devices,returning]=DAILY,body=new URLSearchParams({[all]:day});if(first)body.set(devices,day);if(back)body.set(returning,day);
+    try{await fetch('https://docs.google.com/forms/d/e/'+form+'/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body})}
+    catch(e){localStorage.setItem(VISITS,JSON.stringify(v))} // no network: try again next time
+  }catch(e){}}
+try{if(!localStorage.getItem(VISITS)&&localStorage.getItem(COUNTED))localStorage.setItem(VISITS,'{"old":1}')}catch(e){} // was here before this count began
+setTimeout(()=>{visitReady=true;countVisit()},2500);
+document.addEventListener('visibilitychange',()=>{if(!visitReady)return;if(document.visibilityState==='visible')return countVisit();
+  try{const v=JSON.parse(localStorage.getItem(VISITS));if(v&&v.last)localStorage.setItem(VISITS,JSON.stringify({...v,last:Date.now()}))}catch(e){}});
 $('instGo').onclick=async()=>{if(HOW){$('how').showModal();return}const e=installEv;if(!e)return;installEv=null;$('inst').hidden=true;e.prompt();const r=await e.userChoice.catch(()=>null);if(!r||r.outcome!=='accepted')localStorage.setItem(INST,Date.now())};
 $('instX').onclick=()=>{$('inst').hidden=true;localStorage.setItem(INST,Date.now())};
 showInst();

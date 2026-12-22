@@ -15,6 +15,19 @@
 <meta name="theme-color" content="#0a3570" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0a1828" media="(prefers-color-scheme:dark)">
 <title>בדיקת רכב</title>
+<meta name="description" content="כל המידע על הרכב לפי מספר הרישוי: בעלויות, קילומטראז', ריקולים, מחירון ויד 2.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="בדיקת רכב">
+<meta property="og:title" content="בדיקת רכב">
+<meta property="og:description" content="כל המידע על הרכב לפי מספר הרישוי: בעלויות, קילומטראז', ריקולים, מחירון ויד 2.">
+<meta property="og:url" content="https://stavagababa.github.io/car-check/">
+<meta property="og:image" content="https://stavagababa.github.io/car-check/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="בדיקת רכב">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--brand:#0e2a4d;--brand-2:#163b68;--top-mute:#b8c9de;--shadow:0 1px 2px rgba(14,42,77,.06),0 6px 18px rgba(14,42,77,.07);--bg:#eef2f6;--card:#fff;--ink:#132233;--mute:#5a6a7b;--line:#dde4eb;--blue:#1b4f8f;--blue-ink:#fff;--plate:#ffcb05;--ok:#17714a;--ok-bg:#dcf1e6;--bad:#a92a1d;--bad-bg:#fbe3df;--warn:#7d5200;--warn-bg:#fdedc8;--field:#f5f8fa;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--brand:#0a1828;--brand-2:#10233a;--top-mute:#8fa6bf;--shadow:0 1px 2px rgba(0,0,0,.3);--bg:#0f161d;--card:#18222c;--ink:#e8eef4;--mute:#9db0c1;--line:#2f3d4a;--blue:#7db2f0;--blue-ink:#0d1a28;--ok:#7bd8ab;--ok-bg:#163629;--bad:#ff9d8f;--bad-bg:#432019;--warn:#f5ca6b;--warn-bg:#3c2f12;--field:#131c24;color-scheme:dark}}
@@ -157,10 +170,27 @@ html,body{overscroll-behavior:none}
 body{min-height:100vh;min-height:100dvh}
 /* iPhone home-screen app: the title stays clear of the blur at the top (same place as before when the phone reports a top inset) */
 html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*16)}
+/* share button in the header */
+.top .in>div{min-width:0}
+.top .share{margin-inline-start:auto;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:50px;height:44px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top .share svg{width:19px;height:19px;flex:none}
+.top .share span{display:block;font-size:11.5px;font-weight:600;line-height:1;color:#fff}
+.top .share:active{background:rgba(255,255,255,.22)}
+/* add-to-home-screen guide, phone browsers only */
+#inst{position:sticky;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;width:calc(100% - 20px);max-width:520px;margin:0 auto 10px;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 6px;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.32)}
+#inst[hidden]{display:none}
+#inst img{width:40px;height:40px;border-radius:10px;flex:none}
+#inst .t{flex:1;min-width:0}
+#inst b{display:block;font-size:15px;line-height:1.3}
+#inst span{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:2px}
+#inst .btn{min-height:40px;padding:0 14px;flex:none}
+#inst .x{flex:none;width:34px;height:34px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+#inst .x svg{width:20px;height:20px}
+@media(max-width:380px){.top .share{width:42px}.top .in>div>span{font-size:13px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><b>בדיקת רכב</b><span>כל המידע על הרכב לפי מספר הרישוי</span></div></div></header>
+<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><b>בדיקת רכב</b><span>כל המידע על הרכב לפי מספר הרישוי</span></div><button class="share" id="share" type="button" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg><span>שיתוף</span></button></div></header>
 <main>
   <h1 hidden>בדיקת רכב</h1>
   <div class="card search">
@@ -185,6 +215,7 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
   <section id="saved" hidden><h3>היסטוריית חיפושים</h3><ul></ul><div class="foot"><button class="link" id="allCars" type="button"></button><button class="link" id="wipe" type="button">מחיקת כל ההיסטוריה</button></div><p class="note">ההיסטוריה נשמרת רק במכשיר הזה.</p></section>
 </main>
 <footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p></footer>
+<div id="inst" role="dialog" aria-label="הוספה למסך הבית" hidden><img src="icon-192.png" alt=""><div class="t"><b>להוסיף את בדיקת רכב למסך הבית</b><span id="instHow"></span></div><button class="btn" id="instGo" type="button" hidden>התקנה</button><button class="x" id="instX" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script>
 'use strict';
 /* Vehicle details come from the Ministry of Transport's open databases on data.gov.il. Nothing is taken from the price-list site or app. */
@@ -571,6 +602,24 @@ $('q').addEventListener('input',e=>{const d=digits(e.target.value);const end=e.t
 $('clear').onclick=()=>{run++;$('go').disabled=false;$('q').value='';hideShot();$('res').hidden=true;$('res').replaceChildren();say(START);if(!phone)$('q').focus()};
 $('f').addEventListener('submit',e=>{e.preventDefault();$('q').value=plateFmt($('q').value);hideShot();search($('q').value)});
 renderSaved();if(!phone)$('q').focus();
+
+/* ---------- share the app, and help add it to the home screen ---------- */
+const APP_URL=/^https?:$/.test(location.protocol)?new URL('./',location.href).href:'https://stavagababa.github.io/car-check/';
+$('share').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:'בדיקת רכב',text:'בדיקת רכב – כל המידע על הרכב לפי מספר הרישוי',url:APP_URL})}catch{}return}
+  say(await copyText(APP_URL)?'הקישור לאפליקציה הועתק. אפשר להדביק אותו בוואטסאפ או במייל.':'הקישור לאפליקציה: '+APP_URL)};
+// shown in the phone's browser only, until it is added to the home screen; "close" hides it for 30 days
+const INST='car-check-install-v1',ANDROID=/Android/.test(navigator.userAgent),INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let installEv=null;
+function showInst(){
+  if(INSTALLED||!(IOS||ANDROID)||Date.now()-(+localStorage.getItem(INST)||0)<30*864e5)return;
+  $('instHow').textContent=IOS?'לחצו על ⋯ או על כפתור השיתוף של הדפדפן, ובחרו בהוספה למסך הבית.':installEv?'אפשר להתקין אותה כמו אפליקציה, בלי חנות.':'לחצו על ⋮ בדפדפן ובחרו בהוספה למסך הבית.';
+  $('instGo').hidden=!installEv;$('inst').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showInst()});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('instGo').onclick=async()=>{const e=installEv;if(!e)return;installEv=null;$('inst').hidden=true;e.prompt();const r=await e.userChoice.catch(()=>null);if(!r||r.outcome!=='accepted')localStorage.setItem(INST,Date.now())};
+$('instX').onclick=()=>{$('inst').hidden=true;localStorage.setItem(INST,Date.now())};
+showInst();
 </script>
 </body>
 </html>

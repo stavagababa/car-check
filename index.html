@@ -147,6 +147,7 @@ dl>div{border-bottom:1px solid var(--line);padding-bottom:8px}
 #saved li{border-radius:12px}
 footer{max-width:1080px;margin:0 auto;padding:10px 16px 16px;font-size:12px;line-height:1.4;color:var(--mute);text-align:center}
 footer p{margin:1px 0}
+footer .legal a{color:inherit;display:inline-block;padding:8px 4px}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;width:100%}footer{width:100%;flex:none}
 @media(max-width:520px){.top{padding:14px 14px 50px}.search{padding:14px}.card{padding:16px}h2{font-size:25px}}
 /* light mode: a blue page with white cards */
@@ -231,7 +232,7 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
   </ul></section>
   <section id="saved" hidden><h3>היסטוריית חיפושים</h3><ul></ul><div class="foot"><button class="link" id="allCars" type="button"></button><button class="link" id="wipe" type="button">מחיקת כל ההיסטוריה</button></div><p class="note">ההיסטוריה נשמרת רק במכשיר הזה.</p></section>
 </main>
-<footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p></footer>
+<footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p><p class="legal"><a href="terms">תנאי שימוש</a> · <a href="privacy">פרטיות</a> · <a href="accessibility">נגישות</a> · <a href="contact">יצירת קשר</a> · <a href="sources">מקורות מידע</a></p></footer>
 <div id="inst" role="dialog" aria-label="הוספה למסך הבית" hidden><img src="icon-192.png" alt=""><div class="t"><b>להוסיף את בדיקת רכב למסך הבית</b><span id="instHow"></span></div><button class="btn" id="instGo" type="button" hidden>התקנה</button><button class="x" id="instX" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <dialog id="how" aria-labelledby="howT"><h3 id="howT">כך מוסיפים למסך הבית</h3><ol>
 <li class="first"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M16.2 7.8 13.6 13.6 7.8 16.2l2.6-5.8z"/></svg></span><div>פתחו את הקישור <b>בספארי</b><small id="howSaf">כבר בספארי? עברו לשלב הבא</small></div></li>

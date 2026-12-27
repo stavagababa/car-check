@@ -85,6 +85,8 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 ol.own{margin:0;padding:0;list-style:none}
 ol.own li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 ol.own li:first-child{border-top:0}
+.own li b{white-space:nowrap}
+.chips li.hand{background:var(--blue);color:var(--blue-ink);font-weight:800}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:14px;font-weight:400;color:var(--mute);text-align:start;padding:0 0 4px}
 td{border-top:1px solid var(--line);padding:8px 0;vertical-align:top}td:nth-child(2){font-weight:700}td small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
@@ -387,6 +389,8 @@ async function search(raw){
 const facts=rows=>{const l=rows.filter(r=>r&&r[1]!==null&&r[1]!==undefined&&String(r[1]).trim()!=='');return l.length?el('dl',{},...l.map(([k,v])=>el('div',{className:String(v).length>14?'wide':''},el('dt',{textContent:k}),el('dd',{textContent:v})))):null};
 const section=(title,...body)=>{const b=body.filter(Boolean);return b.length?el('section',{className:'card'},el('h3',{textContent:title}),...b):null};
 const para=t=>el('p',{className:'note',textContent:t});
+const months=v=>Math.floor(+v/100)*12+(+v%100);
+const spanText=m=>{if(m<1)return 'פחות מחודש';const y=Math.floor(m/12),r=m%12,a=y===0?'':y===1?'שנה':y===2?'שנתיים':y+' שנים',b=r===0?'':r===1?'חודש':r===2?'חודשיים':r+' חודשים';return a&&b?a+(r>2?' ו-':' ו')+b:a||b};
 const yes=v=>String(v)==='1';
 
 function render({n,car,status,extra,history,owners,recall,model,np}){
@@ -407,13 +411,22 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
   const drop=el('li',{className:'bad',hidden:true,textContent:'הקילומטר ירד בין קריאות'});chips.push(drop);
   const testDay=parseDate(car.mivchan_acharon_dt),born=parseDate(h&&h.rishum_rishon_dt)||parseDate(car.moed_aliya_lakvish),day=p=>iso(new Date(p.y,p.m-1,p.d||1));
   const kmCard=kmPanel(n,km&&testDay?{d:day(testDay),km}:null,born?day(born):'',history===null,h?'במאגר אין עדיין קריאה לרכב הזה. ברכב חדש זה רגיל, כי הוא עוד לא עבר טסט.':'אין במאגר משרד התחבורה נתוני קילומטר לרכב זה.'+(noData?' הנתונים קיימים לרכבים פרטיים משנת 2017 ואילך.':''),l=>{drop.hidden=!kmDrop(l)});
+  // the database keeps only the month. Inside one month the dealer is the older one (99% of the cases where the registry tells), and the registry's current owner is the newest
+  const rank=o=>o.baalut==='סוחר'?0:o.baalut==='פרטי'?3:o.baalut==='חברה'?2:1;
+  const own=(owners||[]).slice().sort((a,b)=>String(b.baalut_dt).localeCompare(String(a.baalut_dt))||rank(b)-rank(a));
+  const now=own.findIndex(o=>String(o.baalut_dt)===String(own[0].baalut_dt)&&o.baalut===car.baalut);if(now>0)own.unshift(...own.splice(now,1));
+  // a hand is counted only when the list starts at the month the car reached the road, so nothing is missing from it. A dealer is not a hand
+  const road=parseDate(car.moed_aliya_lakvish)||parseDate(h&&h.rishum_rishon_dt),first=own[own.length-1];
+  const whole=!!(first&&road&&Math.abs(months(first.baalut_dt)-(road.y*12+road.m))<=1),hands=whole?own.filter(o=>o.baalut!=='סוחר').length:0;
+  const had=[own.some(o=>o.baalut==='החכר')&&'ליסינג',own.some(o=>o.baalut==='השכרה')&&'השכרה'].filter(Boolean),hand=hands?'יד '+hands+(had.length?' · כולל '+had.join(' ו'):''):'';
+  if(hand)chips.splice(status?1:0,0,el('li',{className:'hand',textContent:hand}));
   const head=el('div',{className:'card'},el('h2',{textContent:title}),el('p',{className:'sub'},['מספר '+plateFmt(n),car.ramat_gimur&&'גימור '+car.ramat_gimur,km&&num(km)+' ק"מ בטסט האחרון',car.baalut&&'בעלות '+car.baalut].filter(Boolean).map(t=>'\u2068'+t+'\u2069').join(' · ')),el('ul',{className:'chips'},...chips));
-  const own=(owners||[]).slice().sort((a,b)=>String(b.baalut_dt).localeCompare(String(a.baalut_dt)));const dealers=own.filter(o=>o.baalut==='סוחר').length;
   const hist=section('בעלויות ורישום',
     facts([['רישום ראשון',h&&dateFmt(h.rishum_rishon_dt)],['מספר מנוע',h&&h.mispar_manoa||car.mispar_manoa]]),
     history===null?para('מאגר ההיסטוריה לא ענה, נסו שוב.'):null,
-    own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map(o=>el('li',{},el('b',{textContent:o.baalut||'לא צוין'}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)})))):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':noData?'משרד התחבורה מפרסם היסטוריית בעלויות רק לרכבים פרטיים שעלו לכביש משנת 2017 ואילך.':'לא נמצאה במאגר משרד התחבורה היסטוריית בעלויות לרכב זה.'),
-    own.length?para((own.length===1?'בעלות אחת רשומה':own.length+' בעלויות רשומות')+(dealers&&own.length>1?', '+(dealers===1?'אחת':dealers)+' מהן של סוחר':'')+'. ייתכן שחסרות בעלויות ישנות, אז כדאי להשוות לרישיון הרכב.'):null);
+    own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map((o,i)=>{const nth=whole&&o.baalut!=='סוחר'?own.slice(i).filter(x=>x.baalut!=='סוחר').length:0,end=i?months(own[i-1].baalut_dt):status&&status[2]==='bad'?null:today().getFullYear()*12+today().getMonth()+1;
+      return el('li',{},el('b',{textContent:(o.baalut||'לא צוין')+(nth?' · יד '+nth:'')}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)+(end===null?'':' · '+spanText(end-months(o.baalut_dt)))}))})):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':noData?'משרד התחבורה מפרסם היסטוריית בעלויות רק לרכבים פרטיים שעלו לכביש משנת 2017 ואילך.':'לא נמצאה במאגר משרד התחבורה היסטוריית בעלויות לרכב זה.'),
+    own.length&&!whole?para('ייתכן שחסרות בעלויות ישנות.'):null);
   const rec=recall&&recall.length?section('ריקולים שלא בוצעו',...recall.map(r=>el('div',{className:'rec'},el('b',{textContent:[r.SUG_TAKALA,r.SUG_RECALL].filter(Boolean).join(' · ')}),el('p',{textContent:r.TEUR_TAKALA||''}),para('נפתח ב-'+dateFmt(r.TAARICH_PTICHA)+' · מספר '+r.RECALL_ID)))):null;
   const on=v=>v===1||v==='1',newPrice=(np||[]).map(r=>+r.mehir).filter(x=>x>0),lo=Math.min(...newPrice),hi=Math.max(...newPrice);
   const safety=[['bakarat_yatzivut_ind','בקרת יציבות'],['matzlemat_reverse_ind','מצלמת רוורס'],['bakarat_stiya_menativ_ind','התראת סטייה מנתיב'],['nitur_merhak_milfanim_ind','ניטור מרחק מלפנים'],['bakarat_shyut_adaptivit_ind','בקרת שיוט אדפטיבית'],['zihuy_beshetah_nistar_ind','זיהוי בשטח מת'],['zihuy_holchey_regel_ind','זיהוי הולכי רגל'],['halon_bagg_ind','חלון גג'],['galgaley_sagsoget_kala_ind','חישוקי סגסוגת']].filter(([k])=>on(m[k])).map(x=>x[1]);

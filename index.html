@@ -21,8 +21,8 @@
 <meta property="og:site_name" content="בדיקת רכב">
 <meta property="og:title" content="בדיקת רכב">
 <meta property="og:description" content="כל המידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
-<meta property="og:url" content="https://stavagababa.github.io/car-check/">
-<meta property="og:image" content="https://stavagababa.github.io/car-check/share.jpg?v=2">
+<meta property="og:url" content="https://scancar.co.il/">
+<meta property="og:image" content="https://scancar.co.il/share.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -658,9 +658,10 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showIn
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
 /* ---------- counting installs ---------- */
 // One line per device, once: "installed" when opened from the home screen, "opened" in a browser. Only the kind of device is sent, never a name, a plate or an identifier.
+const HOSTS=['scancar.co.il','www.scancar.co.il','stavagababa.github.io'];
 const COUNTED='car-check-count-v1',COUNT={app:['1FAIpQLSe1dbOuWot3He9q8n98hSSkDq-aRIvRZ-ilogM4k8bBW3wLGg','entry.1101609680'],open:['1FAIpQLSfv5SiAE_rXmRQzphey4CIZRaWv4S6_KlhBp58yrFU_Vrs4kw','entry.486341720']};
 async function countOnce(kind){
-  if(location.hostname!=='stavagababa.github.io'||navigator.webdriver)return; // copies and automatic tests are not people
+  if(!HOSTS.includes(location.hostname)||navigator.webdriver)return; // copies and automatic tests are not people
   const done=()=>JSON.parse(localStorage.getItem(COUNTED))||{};
   try{const d=done();if(d[kind]||kind==='open'&&d.app)return;
     localStorage.setItem(COUNTED,JSON.stringify({...d,[kind]:1})); // marked first, so a device that cannot remember is not counted again and again
@@ -674,7 +675,7 @@ addEventListener('appinstalled',()=>countOnce('app'));
 // An opening is a load, or a return after more than 5 minutes away. Only the date is sent: once per opening, once per device per day, and once more if the device was here on an earlier day.
 const VISITS='car-check-visits-v1',DAILY=['1FAIpQLScaB5432baGB8p012WRGkkTX8Wd819Op3IMRYJ8MyHEPlDI8w','entry.925278526','entry.1141892895','entry.285538422'];let visitReady=false;
 async function countVisit(){
-  if(location.hostname!=='stavagababa.github.io'||navigator.webdriver||document.visibilityState!=='visible')return;
+  if(!HOSTS.includes(location.hostname)||navigator.webdriver||document.visibilityState!=='visible')return;
   try{const v=JSON.parse(localStorage.getItem(VISITS))||{},now=Date.now(),day=new Date().toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem'});
     const again=now-(v.last||0)>3e5,first=v.day!==day,back=first&&(v.day?true:v.old===1);
     localStorage.setItem(VISITS,JSON.stringify({...v,last:now,...(again?{day}:{})})); // marked first, so a device that cannot remember is not counted again and again

@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('app')</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="בדיקת רכב">
+<meta name="apple-mobile-web-app-title" content="CarTip">
 <meta name="theme-color" content="#0a3570" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0a1828" media="(prefers-color-scheme:dark)">
-<title>בדיקת רכב</title>
+<title>CarTip</title>
 <meta name="description" content="מידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:site_name" content="בדיקת רכב">
-<meta property="og:title" content="בדיקת רכב">
+<meta property="og:site_name" content="CarTip">
+<meta property="og:title" content="CarTip">
 <meta property="og:description" content="מידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
 <meta property="og:url" content="https://scancar.co.il/">
-<meta property="og:image" content="https://scancar.co.il/share.jpg?v=3">
+<meta property="og:image" content="https://scancar.co.il/share.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="בדיקת רכב">
+<meta property="og:image:alt" content="CarTip">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--brand:#0e2a4d;--brand-2:#163b68;--top-mute:#b8c9de;--shadow:0 1px 2px rgba(14,42,77,.06),0 6px 18px rgba(14,42,77,.07);--bg:#eef2f6;--card:#fff;--ink:#132233;--mute:#5a6a7b;--line:#dde4eb;--blue:#1b4f8f;--blue-ink:#fff;--plate:#ffcb05;--ok:#17714a;--ok-bg:#dcf1e6;--bad:#a92a1d;--bad-bg:#fbe3df;--warn:#7d5200;--warn-bg:#fdedc8;--field:#f5f8fa;color-scheme:light}
@@ -209,7 +209,7 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><h1>בדיקת רכב</h1><span>מידע על הרכב לפי מספר הרישוי</span></div><button class="share" id="share" type="button" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg><span>שיתוף</span></button></div></header>
+<header class="top"><div class="in"><img src="icon-192.png?v=2" alt=""><div><h1>CarTip</h1><span>מידע על הרכב לפי מספר הרישוי</span></div><button class="share" id="share" type="button" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg><span>שיתוף</span></button></div></header>
 <main>
   
   <div class="card search">
@@ -234,7 +234,7 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
   <section id="saved" hidden><h3>היסטוריית חיפושים</h3><ul></ul><div class="foot"><button class="link" id="allCars" type="button"></button><button class="link" id="wipe" type="button">מחיקת כל ההיסטוריה</button></div><p class="note">ההיסטוריה נשמרת רק במכשיר הזה.</p></section>
 </main>
 <footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p><p>השימוש באתר כפוף ל<a href="terms">תנאי השימוש</a></p><p class="legal"><a href="terms">תנאי שימוש</a> · <a href="privacy">פרטיות</a> · <a href="accessibility">נגישות</a> · <a href="contact">יצירת קשר</a> · <a href="sources">מקורות מידע</a></p></footer>
-<div id="inst" role="dialog" aria-label="הוספה למסך הבית" hidden><img src="icon-192.png" alt=""><div class="t"><b>להוסיף את בדיקת רכב למסך הבית</b><span id="instHow"></span></div><button class="btn" id="instGo" type="button" hidden>התקנה</button><button class="x" id="instX" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="inst" role="dialog" aria-label="הוספה למסך הבית" hidden><img src="icon-192.png?v=2" alt=""><div class="t"><b>להוסיף את CarTip למסך הבית</b><span id="instHow"></span></div><button class="btn" id="instGo" type="button" hidden>התקנה</button><button class="x" id="instX" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <dialog id="how" aria-labelledby="howT"><h3 id="howT">כך מוסיפים למסך הבית</h3><ol>
 <li class="first"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M16.2 7.8 13.6 13.6 7.8 16.2l2.6-5.8z"/></svg></span><div>פתחו את הקישור <b>בספארי</b><small id="howSaf">כבר בספארי? עברו לשלב הבא</small></div></li>
 <li id="howDots"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></span><div>לחצו על <b>שלוש הנקודות</b> ליד הכתובת של האתר<small>אין שלוש נקודות? עברו ישר לשלב הבא</small></div></li>
@@ -637,7 +637,7 @@ renderSaved();if(!phone)$('q').focus();
 /* ---------- share the app, and help add it to the home screen ---------- */
 const APP_URL=/^https?:$/.test(location.protocol)?new URL('./',location.href).href:'https://stavagababa.github.io/car-check/';
 $('share').onclick=async()=>{
-  if(navigator.share){try{await navigator.share({title:'בדיקת רכב',text:'בדיקת רכב – מידע על הרכב לפי מספר הרישוי',url:APP_URL})}catch{}return}
+  if(navigator.share){try{await navigator.share({title:'CarTip',text:'CarTip – מידע על הרכב לפי מספר הרישוי',url:APP_URL})}catch{}return}
   say(await copyText(APP_URL)?'הקישור לאפליקציה הועתק. אפשר להדביק אותו בוואטסאפ או במייל.':'הקישור לאפליקציה: '+APP_URL)};
 // shown in the phone's browser only, until it is added to the home screen; "close" hides it for 30 days
 const INST='car-check-install-v1',ANDROID=/Android/.test(navigator.userAgent),INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;

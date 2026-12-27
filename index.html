@@ -312,24 +312,24 @@ const span=d=>d<45?d+' ימים':d<690?Math.round(d/30.4)+' חודשים':(d/365
 function kmPanel(n,gov,start,historyFailed,missing,onChange){
   const box=el('section',{className:'card',id:'km'});
   const draw=(message,bad)=>{
-    const l=kmList(n,gov),last=l[l.length-1],parts=[el('h3',{textContent:'היסטוריית קילומטראז\''})];
-    if(historyFailed)parts.push(para('מאגר ההיסטוריה לא ענה, אז הקילומטראז\' לא נבדק. נסו שוב.'));
+    const l=kmList(n,gov),last=l[l.length-1],parts=[el('h3',{textContent:'קילומטר עדכני'})];
+    if(historyFailed)parts.push(para('מאגר ההיסטוריה לא ענה, אז הקילומטר לא נבדק. נסו שוב.'));
     else if(!gov)parts.push(para(missing));
     if(l.length){
       const years=start&&last?days(start,last.d)/365.25:0;
       if(years>=.9&&!kmDrop(l))parts.push(el('p',{className:'avg',style:'margin:0 0 10px',textContent:'ממוצע של '+num(Math.round(last.km/years/100)*100)+' ק"מ לשנה מאז העלייה לכביש'}));
-      parts.push(el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'תאריך'}),el('th',{textContent:'קילומטראז\''}),el('th',{textContent:'מאז הקריאה הקודמת'}))),el('tbody',{},...l.map((x,i)=>{
+      parts.push(el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'תאריך'}),el('th',{textContent:'קילומטר'}),el('th',{textContent:'מאז הקריאה הקודמת'}))),el('tbody',{},...l.map((x,i)=>{
         const p=l[i-1],diff=p?x.km-p.km:0;
         return el('tr',{},el('td',{},dateFmt(x.d),el('small',{textContent:x.gov?'טסט, משרד התחבורה':'הוזן ידנית'})),el('td',{textContent:num(x.km)}),
           el('td',{},!p?el('small',{textContent:'הקריאה הראשונה ברשימה'}):diff<0?el('small',{className:'down',textContent:'ירידה של '+num(-diff)+' ק"מ. כדאי לברר.'}):el('span',{textContent:'+'+num(diff)+' ק"מ'},el('small',{textContent:'ב-'+span(days(p.d,x.d))})),
             x.gov?null:el('button',{className:'link',type:'button',textContent:'מחיקה',ariaLabel:'מחיקת הקריאה מ-'+dateFmt(x.d),onclick:()=>{kmSave(n,(kmLoad()[n]||[]).filter(y=>y.gov||y.d!==x.d||y.km!==x.km));draw()}})))}).reverse())))}
-    const d=el('input',{type:'date',id:'kmDate',value:iso(new Date()),max:iso(new Date())}),k=el('input',{id:'kmVal',inputMode:'numeric',placeholder:'ק"מ',autocomplete:'off'});numeric(k,7);
+    const d=el('input',{type:'date',id:'kmDate',value:iso(new Date()),max:iso(new Date())}),k=el('input',{id:'kmVal',ariaLabel:'קילומטר',inputMode:'numeric',placeholder:'ק"מ',autocomplete:'off'});numeric(k,7);
     const state=el('p',{className:message&&bad?'note down':'note',role:'status',textContent:message||'משרד התחבורה מפרסם רק את הקריאה מהטסט האחרון. כל בדיקה כאן נשמרת, וכך נבנית היסטוריה. אפשר להוסיף גם את מד האוץ של היום, או קריאות מרישיונות רכב ישנים.'});
     const wrong=(t,i)=>{state.textContent=t;state.className='note down';i.focus()};
     const f=el('form',{className:'add',noValidate:true,onsubmit:e=>{e.preventDefault();const v=+digits(k.value);
-      if(!d.value||d.value>iso(new Date())||d.value<'1950')return wrong('בחרו תאריך שכבר עבר.',d);if(!v)return wrong('הקלידו קילומטראז\'.',k);
+      if(!d.value||d.value>iso(new Date())||d.value<'1950')return wrong('בחרו תאריך שכבר עבר.',d);if(!v)return wrong('הקלידו קילומטר.',k);
       const a=(kmLoad()[n]||[]).filter(y=>y.gov||y.d!==d.value);a.push({d:d.value,km:v});const ok=kmSave(n,a);draw(ok?'הקריאה נשמרה במכשיר הזה.':'השמירה נכשלה: הדפדפן חוסם שמירה מקומית',!ok)}},
-      el('label',{},'תאריך',d),el('label',{},'קילומטראז\'',k),el('button',{className:'btn',textContent:'הוספה'}));
+      el('label',{},'תאריך',d),el('label',{},'\u00a0',k),el('button',{className:'btn',textContent:'הוספה'}));
     parts.push(f,state);
     box.replaceChildren(...parts);onChange(l)};
   draw();return box}
@@ -403,9 +403,9 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
   if(h){if(yes(h.shinui_mivne_ind))chip('נרשם שינוי מבנה','bad');if(yes(h.gapam_ind))chip('מותקנת מערכת גז','warn');if(yes(h.shnui_zeva_ind))chip('נרשם שינוי צבע','warn');if(h.mkoriut_nm)chip('מקוריות: '+h.mkoriut_nm,'warn')}
   const km=h&&+h.kilometer_test_aharon>0?+h.kilometer_test_aharon:0;
 
-  const drop=el('li',{className:'bad',hidden:true,textContent:'הקילומטראז\' ירד בין קריאות'});chips.push(drop);
+  const drop=el('li',{className:'bad',hidden:true,textContent:'הקילומטר ירד בין קריאות'});chips.push(drop);
   const testDay=parseDate(car.mivchan_acharon_dt),born=parseDate(h&&h.rishum_rishon_dt)||parseDate(car.moed_aliya_lakvish),day=p=>iso(new Date(p.y,p.m-1,p.d||1));
-  const kmCard=kmPanel(n,km&&testDay?{d:day(testDay),km}:null,born?day(born):'',history===null,h?'במאגר אין עדיין קריאה לרכב הזה. ברכב חדש זה רגיל, כי הוא עוד לא עבר טסט.':'במאגר אין קילומטראז\' לרכב הזה. הוא כולל בעיקר רכבים פרטיים משנת 2017 והלאה.',l=>{drop.hidden=!kmDrop(l)});
+  const kmCard=kmPanel(n,km&&testDay?{d:day(testDay),km}:null,born?day(born):'',history===null,h?'במאגר אין עדיין קריאה לרכב הזה. ברכב חדש זה רגיל, כי הוא עוד לא עבר טסט.':'במאגר אין קילומטר לרכב הזה. הוא כולל בעיקר רכבים פרטיים משנת 2017 והלאה.',l=>{drop.hidden=!kmDrop(l)});
   const head=el('div',{className:'card'},el('h2',{textContent:title}),el('p',{className:'sub'},['מספר '+plateFmt(n),car.ramat_gimur&&'גימור '+car.ramat_gimur,km&&num(km)+' ק"מ בטסט האחרון',car.baalut&&'בעלות '+car.baalut].filter(Boolean).map(t=>'\u2068'+t+'\u2069').join(' · ')),el('ul',{className:'chips'},...chips));
   const own=(owners||[]).slice().sort((a,b)=>String(b.baalut_dt).localeCompare(String(a.baalut_dt)));const dealers=own.filter(o=>o.baalut==='סוחר').length;
   const hist=section('בעלויות ורישום',

@@ -401,17 +401,18 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
   if(history===null)chip('שינויי מבנה, גז וצבע: לא נבדק','warn');else if(!h)chip('שינויי מבנה, גז וצבע: אין מידע במאגר');
   else if(![h.shinui_mivne_ind,h.gapam_ind,h.shnui_zeva_ind].some(yes))chip('לא נרשמו שינויי מבנה, גז או צבע','ok');
   if(h){if(yes(h.shinui_mivne_ind))chip('נרשם שינוי מבנה','bad');if(yes(h.gapam_ind))chip('מותקנת מערכת גז','warn');if(yes(h.shnui_zeva_ind))chip('נרשם שינוי צבע','warn');if(h.mkoriut_nm)chip('מקוריות: '+h.mkoriut_nm,'warn')}
+  const year=parseInt(car.moed_aliya_lakvish,10)||+car.shnat_yitzur||0,noData=(year>0&&year<2017)||car.sug_degem==='M'||/^(bf9df4e2|cd3acc5c)/.test(status?status[0]:'');
   const km=h&&+h.kilometer_test_aharon>0?+h.kilometer_test_aharon:0;
 
   const drop=el('li',{className:'bad',hidden:true,textContent:'הקילומטר ירד בין קריאות'});chips.push(drop);
   const testDay=parseDate(car.mivchan_acharon_dt),born=parseDate(h&&h.rishum_rishon_dt)||parseDate(car.moed_aliya_lakvish),day=p=>iso(new Date(p.y,p.m-1,p.d||1));
-  const kmCard=kmPanel(n,km&&testDay?{d:day(testDay),km}:null,born?day(born):'',history===null,h?'במאגר אין עדיין קריאה לרכב הזה. ברכב חדש זה רגיל, כי הוא עוד לא עבר טסט.':'במאגר אין קילומטר לרכב הזה. הוא כולל בעיקר רכבים פרטיים משנת 2017 והלאה.',l=>{drop.hidden=!kmDrop(l)});
+  const kmCard=kmPanel(n,km&&testDay?{d:day(testDay),km}:null,born?day(born):'',history===null,h?'במאגר אין עדיין קריאה לרכב הזה. ברכב חדש זה רגיל, כי הוא עוד לא עבר טסט.':'אין במאגר משרד התחבורה נתוני קילומטר לרכב זה.'+(noData?' הנתונים קיימים לרכבים פרטיים משנת 2017 ואילך.':''),l=>{drop.hidden=!kmDrop(l)});
   const head=el('div',{className:'card'},el('h2',{textContent:title}),el('p',{className:'sub'},['מספר '+plateFmt(n),car.ramat_gimur&&'גימור '+car.ramat_gimur,km&&num(km)+' ק"מ בטסט האחרון',car.baalut&&'בעלות '+car.baalut].filter(Boolean).map(t=>'\u2068'+t+'\u2069').join(' · ')),el('ul',{className:'chips'},...chips));
   const own=(owners||[]).slice().sort((a,b)=>String(b.baalut_dt).localeCompare(String(a.baalut_dt)));const dealers=own.filter(o=>o.baalut==='סוחר').length;
   const hist=section('בעלויות ורישום',
     facts([['רישום ראשון',h&&dateFmt(h.rishum_rishon_dt)],['מספר מנוע',h&&h.mispar_manoa||car.mispar_manoa]]),
-    history===null?para('מאגר ההיסטוריה לא ענה, נסו שוב.'):!h?para('הרכב לא מופיע במאגר ההיסטוריה, אז אין מידע על שינויים. זה נפוץ ברכבים ישנים.'):null,
-    own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map(o=>el('li',{},el('b',{textContent:o.baalut||'לא צוין'}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)})))):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':'אין היסטוריית בעלויות במאגר לרכב הזה.'),
+    history===null?para('מאגר ההיסטוריה לא ענה, נסו שוב.'):null,
+    own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map(o=>el('li',{},el('b',{textContent:o.baalut||'לא צוין'}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)})))):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':noData?'משרד התחבורה מפרסם היסטוריית בעלויות רק לרכבים פרטיים שעלו לכביש משנת 2017 ואילך.':'לא נמצאה במאגר משרד התחבורה היסטוריית בעלויות לרכב זה.'),
     own.length?para((own.length===1?'בעלות אחת רשומה':own.length+' בעלויות רשומות')+(dealers&&own.length>1?', '+(dealers===1?'אחת':dealers)+' מהן של סוחר':'')+'. ייתכן שחסרות בעלויות ישנות, אז כדאי להשוות לרישיון הרכב.'):null);
   const rec=recall&&recall.length?section('ריקולים שלא בוצעו',...recall.map(r=>el('div',{className:'rec'},el('b',{textContent:[r.SUG_TAKALA,r.SUG_RECALL].filter(Boolean).join(' · ')}),el('p',{textContent:r.TEUR_TAKALA||''}),para('נפתח ב-'+dateFmt(r.TAARICH_PTICHA)+' · מספר '+r.RECALL_ID)))):null;
   const on=v=>v===1||v==='1',newPrice=(np||[]).map(r=>+r.mehir).filter(x=>x>0),lo=Math.min(...newPrice),hi=Math.max(...newPrice);

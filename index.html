@@ -15,14 +15,14 @@
 <meta name="theme-color" content="#0a3570" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0a1828" media="(prefers-color-scheme:dark)">
 <title>בדיקת רכב</title>
-<meta name="description" content="כל המידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
+<meta name="description" content="מידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="בדיקת רכב">
 <meta property="og:title" content="בדיקת רכב">
-<meta property="og:description" content="כל המידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
+<meta property="og:description" content="מידע על הרכב לפי מספר הרישוי: היסטוריית בעלויות, קילומטר עדכני וקישור לבדיקת עבר ביטוחי.">
 <meta property="og:url" content="https://scancar.co.il/">
-<meta property="og:image" content="https://scancar.co.il/share.jpg?v=2">
+<meta property="og:image" content="https://scancar.co.il/share.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -117,7 +117,7 @@ td .down,.note.down{color:var(--bad);font-weight:700}
 .top{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#fff;padding:16px 16px 52px}
 .top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .top img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.22);flex:none}
-.top b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.top h1{display:block;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0}
 .top span{display:block;font-size:14px;color:var(--top-mute)}
 main{padding-top:0}
 .search{margin-top:-38px;padding:16px;box-shadow:0 2px 4px rgba(14,42,77,.08),0 12px 30px rgba(14,42,77,.12)}
@@ -147,11 +147,12 @@ dl>div{border-bottom:1px solid var(--line);padding-bottom:8px}
 #saved li{border-radius:12px}
 footer{max-width:1080px;margin:0 auto;padding:10px 16px 16px;font-size:12px;line-height:1.4;color:var(--mute);text-align:center}
 footer p{margin:1px 0}
-footer .legal a{color:inherit;display:inline-block;padding:8px 4px}
+footer a{color:inherit}
+footer .legal a{display:inline-block;padding:8px 4px}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;width:100%}footer{width:100%;flex:none}
 @media(max-width:520px){.top{padding:14px 14px 50px}.search{padding:14px}.card{padding:16px}h2{font-size:25px}}
 /* light mode: a blue page with white cards */
-@media(prefers-color-scheme:light){:root{--brand:#0a3570;--brand-2:#0a3570;--top-mute:#c6dbf6;--bg:#1557ad;--card:#fff;--ink:#0f2440;--mute:#52647a;--line:#d9e3ef;--blue:#1557ad;--blue-ink:#fff;--field:#edf3fb;--on-bg:#fff;--on-bg-mute:#d3e3f8;--shadow:0 8px 24px rgba(0,25,70,.28);--mark:#1557ad}
+@media(prefers-color-scheme:light){:root{--brand:#0a3570;--brand-2:#0a3570;--top-mute:#c6dbf6;--bg:#1557ad;--card:#fff;--ink:#0f2440;--mute:#52647a;--line:#d9e3ef;--blue:#1557ad;--blue-ink:#fff;--field:#edf3fb;--on-bg:#fff;--on-bg-mute:#e6f0fc;--shadow:0 8px 24px rgba(0,25,70,.28);--mark:#1557ad}
  body{background:linear-gradient(180deg,#0a3570 0,#1557ad 360px,#1a64c2 100%);min-height:100vh}.top{background:none;padding-bottom:18px}.search{margin-top:0}#saved .foot .link{color:#fff}#saved>h3::before{background:#fff}}
 /* iPhone: keep clear of the status bar, the camera cut-out and the home bar */
 .top{padding-top:calc(16px + env(safe-area-inset-top) + min(env(safe-area-inset-top),1px)*48)}
@@ -208,9 +209,9 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><b>בדיקת רכב</b><span>כל המידע על הרכב לפי מספר הרישוי</span></div><button class="share" id="share" type="button" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg><span>שיתוף</span></button></div></header>
+<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><h1>בדיקת רכב</h1><span>מידע על הרכב לפי מספר הרישוי</span></div><button class="share" id="share" type="button" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg><span>שיתוף</span></button></div></header>
 <main>
-  <h1 hidden>בדיקת רכב</h1>
+  
   <div class="card search">
   <form id="f" autocomplete="off">
     <div class="plate"><i aria-hidden="true"></i><input id="q" inputmode="numeric" aria-label="מספר רכב" placeholder="12-345-67"><button class="clear" id="clear" type="button" aria-label="ניקוי" title="ניקוי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -232,7 +233,7 @@ html.app .top{padding-top:calc(48px + env(safe-area-inset-top) + min(env(safe-ar
   </ul></section>
   <section id="saved" hidden><h3>היסטוריית חיפושים</h3><ul></ul><div class="foot"><button class="link" id="allCars" type="button"></button><button class="link" id="wipe" type="button">מחיקת כל ההיסטוריה</button></div><p class="note">ההיסטוריה נשמרת רק במכשיר הזה.</p></section>
 </main>
-<footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p><p class="legal"><a href="terms">תנאי שימוש</a> · <a href="privacy">פרטיות</a> · <a href="accessibility">נגישות</a> · <a href="contact">יצירת קשר</a> · <a href="sources">מקורות מידע</a></p></footer>
+<footer><p>הנתונים מגיעים ממשרד התחבורה</p><p>האפליקציה היא כלי עזר פרטי</p><p>השימוש באתר כפוף ל<a href="terms">תנאי השימוש</a></p><p class="legal"><a href="terms">תנאי שימוש</a> · <a href="privacy">פרטיות</a> · <a href="accessibility">נגישות</a> · <a href="contact">יצירת קשר</a> · <a href="sources">מקורות מידע</a></p></footer>
 <div id="inst" role="dialog" aria-label="הוספה למסך הבית" hidden><img src="icon-192.png" alt=""><div class="t"><b>להוסיף את בדיקת רכב למסך הבית</b><span id="instHow"></span></div><button class="btn" id="instGo" type="button" hidden>התקנה</button><button class="x" id="instX" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <dialog id="how" aria-labelledby="howT"><h3 id="howT">כך מוסיפים למסך הבית</h3><ol>
 <li class="first"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M16.2 7.8 13.6 13.6 7.8 16.2l2.6-5.8z"/></svg></span><div>פתחו את הקישור <b>בספארי</b><small id="howSaf">כבר בספארי? עברו לשלב הבא</small></div></li>
@@ -475,24 +476,6 @@ function yad2Model(maker,model){
   if(first==='31'&&!old&&(!best||best.n<3)&&(m=s.match(/(?:^|[^A-Z])([ABCEGSVX])\s*\d{2,3}(?!\d)/))){const r=Y2[31].rows.find(r=>r.title===m[1]+'-class');best={maker:'31',ids:r.ids,title:r.title}}
   return best?{maker:best.maker,make:Y2[best.maker].t,model:best.ids,title:best.title,n:best.n||0}:{maker:ids,make:Y2[ids.split(',')[0]].t};
 }
-/* ---------- Yad2 versions: trim level and engine ---------- */
-// Yad2's list of versions, kept on our own site as short rows: id|trim|automatic|diesel|litres×10|hp|from year|to year.
-let versions;
-const loadVersions=()=>versions||(versions=fetch('yad2-versions.json').then(r=>r.ok?r.json():Promise.reject()).catch(()=>{versions=null;return null}));
-const trimKey=s=>String(s||'').toUpperCase().replace(/\b(4X2|4X4|AWD|FWD|4MATIC|HYBRID|HEV|PHEV|TURBO)\b/g,'').replace(/[^A-Z0-9א-ת+]/g,'');
-// Versions that fit the trim, engine size, power, gearbox, fuel and year. When it is not clear which one fits, none.
-function pickVersions(rows,c){
-  const trim=trimKey(c.trim),raw=String(c.trim||'').trim();if(!trim||!rows)return[];
-  const fit=rows.split(';').map(r=>{const [id,head,a,d,l,hp,y0,y1]=r.split('|');return{id,head,trim:trimKey(head),a,d,l:+l,hp:+hp,y0:+y0,y1:+y1}}).filter(s=>s.trim&&
-    (!s.hp||!c.hp||Math.abs(s.hp-c.hp)<=3)&&(!s.l||!c.cc||Math.abs(s.l*100-c.cc)<=60)&&(s.a===''||c.auto===null||+s.a===c.auto)&&(s.d===''||c.diesel===null||+s.d===c.diesel)&&(!s.y0||!c.year||c.year>=s.y0&&c.year<=s.y1));
-  // the same trim after a facelift, as in GLI and GLI FL, counts too
-  let hit=fit.filter(s=>s.trim===trim||s.trim.startsWith(trim)&&/^FL\d*$/.test(s.trim.slice(trim.length)));
-  if(!hit.length){
-    // the ministry adds words (ACTIVE GO SCREEN) or cuts the name after 12 letters (HYBRID COMFO)
-    const inside=fit.filter(s=>trim.startsWith(s.trim)||raw.length>=11&&trim.length>=4&&s.trim.startsWith(trim)),names=new Set(inside.map(s=>s.trim)),one=[...names][0];
-    // only when one name fits, and no longer name starts the same way (SHINE PK must not become Shine when Shine Pack exists)
-    hit=names.size===1&&!fit.some(s=>s.trim!==one&&s.trim.startsWith(one))?inside:[]}
-  return hit.length<=12?hit:[]}
 function yad2Link(car,m,status){
   const at=p=>'https://www.yad2.co.il/vehicles/'+p,y=+car.shnat_yitzur,db=status?status[0]:'',year=y>1900?', שנת '+y:'';let href=at('cars'),what='עמוד הרכבים הכללי',r=null;
   if(db.startsWith('bf9df4e2')){href=at('motorcycles');what='אופנועים'}
@@ -503,12 +486,9 @@ function yad2Link(car,m,status){
     // some lists of cancelled vehicles mix in motorcycles, so there a maker alone is not enough
     if(r&&(r.model||!/noRecall/.test(status&&status[3]))){href+='?manufacturer='+r.maker+(r.model?'&model='+r.model:'')+(y>1900?'&year='+y+'-'+y:'');what=(r.model?r.make+' '+r.title:'כל הדגמים של '+r.make)+year}else r=null}
   const line=t=>el('span',{textContent:t}),small=el('small',{},line(what)),a=el('a',{className:'btn levi alt yad2',href,target:'_blank',rel:'noopener noreferrer'},'חיפוש ביד 2',small);
-  // then narrow it down to the trim level, or at least to the engine size
-  if(r&&r.model){const cc=+(m.nefah_manoa||car.nefach_manoa)||0,auto=m.automatic_ind,fuel=car.sug_delek_nm||m.sug_delek_nm;
-    const want={trim:car.ramat_gimur||m.ramat_gimur,cc,hp:+m.koah_sus||0,auto:auto===undefined||auto===null||auto===''?null:+auto,diesel:fuel?/דיזל/.test(fuel)?1:0:null,year:y>1900?y:0};
-    loadVersions().then(V=>{const rows=V&&r.model.split(',').map(x=>V[x]).filter(Boolean).join(';'),p=pickVersions(rows,want);
-      if(p.length){const v=p[0];a.href=href+'&subModel='+[...new Set(p.map(s=>s.id))].join(',');small.append(line('גימור \u2068'+v.head.replace(/^4X[24]\s+/i,'')+'\u2069'+(v.l?' · מנוע '+(v.l/10).toFixed(1):'')))}
-      else if(cc>=600){a.href=href+'&engineval='+(cc-40)+'-'+(cc+40);small.append(line('מנוע '+num(cc)+' סמ"ק'))}})}
+  // then narrow it down to the engine size
+  const cc=+(m.nefah_manoa||car.nefach_manoa)||0;
+  if(r&&r.model&&cc>=600){a.href=href+'&engineval='+(cc-40)+'-'+(cc+40);small.append(line('מנוע '+num(cc)+' סמ"ק'))}
   return [a]}
 
 /* ---------- insurance claims check ---------- */
@@ -657,7 +637,7 @@ renderSaved();if(!phone)$('q').focus();
 /* ---------- share the app, and help add it to the home screen ---------- */
 const APP_URL=/^https?:$/.test(location.protocol)?new URL('./',location.href).href:'https://stavagababa.github.io/car-check/';
 $('share').onclick=async()=>{
-  if(navigator.share){try{await navigator.share({title:'בדיקת רכב',text:'בדיקת רכב – כל המידע על הרכב לפי מספר הרישוי',url:APP_URL})}catch{}return}
+  if(navigator.share){try{await navigator.share({title:'בדיקת רכב',text:'בדיקת רכב – מידע על הרכב לפי מספר הרישוי',url:APP_URL})}catch{}return}
   say(await copyText(APP_URL)?'הקישור לאפליקציה הועתק. אפשר להדביק אותו בוואטסאפ או במייל.':'הקישור לאפליקציה: '+APP_URL)};
 // shown in the phone's browser only, until it is added to the home screen; "close" hides it for 30 days
 const INST='car-check-install-v1',ANDROID=/Android/.test(navigator.userAgent),INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;

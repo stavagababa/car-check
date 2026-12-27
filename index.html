@@ -364,6 +364,7 @@ const say=(t,err)=>{$('msg').textContent=t;$('msg').className=err?'err':''};
 async function search(raw){
   const n=digits(raw).replace(/^0+/,'');
   if(n.length<5||n.length>8){$('res').hidden=true;say('מספר רכב הוא בן 5 עד 8 ספרות. בדקו את המספר ונסו שוב.',true);$('q').focus();return}
+  window.gtag&&gtag('event','car_check'); // that a check was made, not which car
   const me=++run;$('go').disabled=true;$('res').hidden=true;say('מחפש במאגרי משרד התחבורה…');
   try{
     let car=(await query(DB.active,{mispar_rechev:+n},1))[0],status=null,unsure=false;
@@ -690,5 +691,6 @@ $('instGo').onclick=async()=>{if(HOW){$('how').showModal();return}const e=instal
 $('instX').onclick=()=>{$('inst').hidden=true;localStorage.setItem(INST,Date.now())};
 showInst();
 </script>
+<script src="stats.js?v=1"></script>
 </body>
 </html>

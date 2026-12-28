@@ -81,7 +81,7 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mute);margin:5px 0 0}
 .price>.btn~.btn{margin-top:14px}
 .alt{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
-.yad2,.claims{flex-direction:column;line-height:1.3}.yad2 small,.claims small{font-size:14px;font-weight:400}.yad2 small span{display:block}
+.yad2,.claims,.reviews{flex-direction:column;line-height:1.3}.yad2 small,.claims small,.reviews small{font-size:14px;font-weight:400}.yad2 small span{display:block}
 ol.own{margin:0;padding:0;list-style:none}
 ol.own li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 ol.own li:first-child{border-top:0}
@@ -490,7 +490,18 @@ function yad2Link(car,m,status){
   // then narrow it down to the engine size
   const cc=+(m.nefah_manoa||car.nefach_manoa)||0;
   if(r&&r.model&&cc>=600){a.href=href+'&engineval='+(cc-40)+'-'+(cc+40);small.append(line('מנוע '+num(cc)+' סמ"ק'))}
-  return [a]}
+  return{link:a,reviews:r&&r.model?reviewsLink(r.make,r.title):[]}}
+
+/* ---------- reviews of the model ---------- */
+// Links to iCar's page about the model, where people pick the year and find a review and road tests. Nothing is read from iCar or shown here.
+// The page address is the maker and model name. This list holds only the makers that have pages, spellings that differ (name=theirs) and models without a page (name alone).
+const ICAR="אאודי>אודי:80;E-tron=e-tron;100;E-tron GT=e-tron_GT;RS 3;RS 4;RS 5;RS 6=RS6_-_S6;RS 7;RS E-tron GT;RS Q3=Q3_RS;RS Q8;S6=RS6_-_S6;SQ2;SQ8;SQ8 e-tron|אופל:אומגה;ויוארו=ויוארו_;זאפירה לייף;טיגרה;קרוסלנד=קרוסלנד_X|אינפיניטי:EX37=EX;FX35|איסוזו:די-מקס=די_מקס;איפון;אקסיום;טרופר;רודאו|אלפא רומיאו:טונלה=טונאלה;145;146;166;4C=4c;GTV|אם ג'י>סאיק-MG:EHS PHEV;MG3=3;MG4=4;MG5=5;RX5;ZR;ZT|ב מ וו>ב.מ.וו:I5=i5;IX1=iX1;Z3;סדרה 6|ביואיק:אנקלייב;לה-סייבר;לה-קרוס=לה_קרוס;פארק אבניו;רנדוו|ג'יפ:אוונגר=אוונג'ר;גראנד וואגוניר;גרנד צ'ירוקי=גרנד_צ'רוקי;וגוניר|גרייט וול:הובר H6;פלוריד;קולבר|דאצ'יה:ג׳וגר=ג'וגר;ספרינג|דודג':דורנגו;ניטרו=נייטרו;צ'ארג'ר;צ'לנג'ר;קראוון|די.אס>DS|דייהטסו:אפלאוז;גרנד מוב;פרוזה;קורה;שרייד|האמר:H1|הונדה:סטרים;סיוויק=סיוויק_סדאן;סיטי;פיילוט;פרלוד;קלריטי;CR-V=CRV;CR-Z=CRZ|וולוו:850;940;960;S70;V90|טויוטה:FJ קרוזר;אוולון=אבלון;גראנד היילנדר;הייאס;ונזה;ורסו-S;טאקומה;טונדרה;יאריס GR;סופרה;סטארלט;סליקה;סקויה;פור-ראנר;פרואייס סיטי=סיטי;פריוויה;קורולה ורסו;קראון;קראון סיגנה;MR 2;RAV4=ראב_4;iQ|יגואר:F-type=F-Type;S-type=S-TYPE;X-type=X-TYPE;XK=XK_קופה|יונדאי:H-1 / i800=i800;אטוס;I35=i35;אקסנט i25=i25;ג'נסיס;גאלופר;גרנדיור;טאראקן=טראקאן;לנטרה;H100;ix20;ix55|לנד רובר>לנדרובר:ריינג' רובר ולאר=ריינג'_רובר_וולאר|לנצ'יה:דדרה;קאפה|לקסוס:LM350H=LM;CT=CT200h;GS;GX;LS;SC=SC430;TX|מאזדה:121;B-series;323;טריביוט;פרמסי;קסדוס 9;626;BT-50=BT50;CX-3=CX3;CX-30=CX30;CX-5=CX5;CX-50;CX-60;CX-9;MX-3;MX-30;MX-5=MX5|מזראטי:גראן-טוריסמו=גראן_טוריסמו;גראן-קבריו=גראן_קבריו|מיני:קופר SE (חשמלית)=קופר;קופר קבריולט=קופר_קבריולה|מיצובישי:אקליפס;גאלאנט;טרייטון / L200=טרייטון;לנסר=לאנסר;מונטרו ספורט;סופר לנסר;ספייס גיר;ספייס וואגן;פג'רו=פאג'רו;קאנטר;קולט;3000 GT;L300;L400;i-MiEV|מרצדס-בנץ>מרצדס:CLC;ואריו;ויאנו;מטריס;סיטאן;A-class=A_קלאס;B-class=B_קלאס;C-class=C_קלאס;CLA Coupe=CLA;E-class=E_קלאס;G-class=G_קלאס;GLE Coupe=GLE_קופה;R-class=R_קלאס;S-class=S_קלאס;SLS AMG=SLS;V-class=V_קלאס;X-class|ניסאן:אקסטרה;אריה;ארמדה;טראנו;לארגו;מיקרה=מייקרה;סרנה;פאת'פיינדר=פאתפיינדר;פולסר|סאאב:9-3;900|סאנגיונג:צ'רמן;קורנדו=קוראנדו|סובארו:אבולטיס/אסנט=איוולטיס;טריבקה=טרייבקה;לאונה;לגאסי=B4;B4/לגאסי=B4;סולטרה;טנדר (בראט);WRX|סוזוקי:וואגון R+;סמוראי;קארי;XL7|סיאט:אינקה;טראקו;Mii=מי|סיטרואן:C-זירו;ג'אמפי=ג'מפי;ג׳אמפר;סקסו;קסנטיה;קסרה=קסארה;C15;C4x=C4_X;C8;XM;ZX;e-C4;e-C4 X|סמארט:#1=1;#3=3;#5=5;EQ פורטו|סקודה:אניאק iV=אניאק;ייטי=יטי;פליסיה|פולקסווגן:T-קרוס=טי_קרוס;T-רוק=טי_רוק;אטלס;ארטאון;ונטו;טארו;מולטיוואן;פייטון;קליפורניה;ID.3;ID.6;ID.Buzz=ID.BUZZ;LT;LT 35|פורד:S-מקס=S_MAX;אדג'=EDGE_אדג';אסקורט;אסקייפ;אקונוליין;אקספדישן;ברונקו ספורט;טאורוס;טורנאו קאסטום;טרייסר;טרנזיט קוסטום=טרנזיט_קסטום;מאבריק;מונדאו=מונדיאו;מוסטנג Mach-E;פיוז'ן;F-150;F-350=F-350_סופר-דיוטי|פורשה:פאנאמרה=פנמרה;718|פיאט:אוליזה=אוליסה;אונו;אלבאה;בראבה;גראנד פנדה;דוקאטו=דוקטו;לינאה;מריאה;פולבק=פולבאק;פליו;500E;Matrix;V60SP|פיג'ו:טראוולר=טרוולר;אקספרט;106;205;306;405;605;iOn|קאדילק>קדילאק:לייריק=ליריק;סוויל;פליטווד;DTS;XTS|קיה:אופירוס;ג'ויס;טלורייד;מנטור/ספיה;ספיה;פרג'יו;פרייד;קדנזה;קלארוס;שומה;K5;K9;XCeed=אקסיד|קרייזלר:300;גראנד וויאג'ר=גרנד_וויאג'ר;טאון אנד קאנטרי;נאון;סטרטוס;סרטוגה;300M|רנו:19;אקספרס;וול-סאטיס;טליה/סימבול=סימבול;לוגאן;לטיטוד=לאטיטוד;מגאן E-Tech=מגאן;סנדרו;קדגא'ר=קדג'אר;קוליאוס=קולאוס|שברולט:אבאו=אבאו_סדאן;אלרו;אסטרו;בולט EUV;בולט EV;ברייטדרופ;וולט;ויואנט/רזו=ויואנט;טרייל בלייזר=טריילבלייזר;לומינה מיניוואן;סוברבן;קאמארו=קאמרו;קוואליר;קורסיקה|אבארט:595;695;500E|אסטון מרטין:ואנטאג'=ונטאג';DBS;Rapide=ראפיד|בנטלי:קונטיננטל=קונטיננטל_GT|פרארי:296 GTB=296;458;812 GTS;F12=F12_ברלינטה;GTS 296;SF90|טסלה:סייבטראק|איווקו:מאסיף|מאן|דונגפנג:גלורי 580;מייג׳=מייג';C31;C32;C35;KO1;KO2;KO5;MHERO 1|מקסוס:אי דליברי 7=E-דליבר_7;אי דליברי 9=E-דליבר_9;אי-דליוור 3=E-דליבר_3;אי-דליוור 5=E-דליבר_5;איוניק 5=E-יוניק_5;איוניק 6=E-יוניק_6|ראם:1500|קופרה:בורן;טראמר=טרמאר|ג'נסיס|אלפין|בי.ווי.די>BYD:ETP3;סי ליאון 07=סיליון_7;סי ליון 05=סיליון_5|צ׳רי>צ'רי:טיאגו 4 פרו=טיגו_4_פרו;טיגו 9=טיגו_9_פרו|ג׳ילי>ג'ילי:גלקסי E5=E5;Geometry C=גיאומטרי_C;סטאריי EM-I=סטאריי|אורה|פולסטאר|ויי>WEY|איוויס>איווייז|ניאו>ניו|אקספנג:G3|סקייוול|הונגצ'י|ליפמוטור|לינק אנד קו|וויה:קוראז=קארג'|אי.וי איזי>EVEASY:Limo=לימו|זיקר|קיי גי אם>KGM|ג'אקו:J5=5;J7=7;J8=8|איי קאר>iCAUR";
+const IC={};for(const p of ICAR.split('|')){const [h,x]=p.split(':'),[t,m]=h.split('>');IC[t]={m:m||t,x:Object.fromEntries((x?x.split(';'):[]).map(r=>{const [k,v]=r.split('=');return[k,v||'']}))}}
+function reviewsLink(make,title){
+  const k=IC[make];title=(title||'').trim();if(!k||!title)return[];
+  const t=title in k.x?k.x[title]:title;if(!t)return[];
+  const m=k.m.replace(/ /g,'_');
+  return[el('a',{className:'btn levi alt reviews',href:'https://www.icar.co.il/'+encodeURI(m+'/'+m+'_'+t.replace(/ /g,'_'))+'/',target:'_blank',rel:'noopener noreferrer'},'חוות דעת ומבחני דרכים',el('small',{textContent:(k.m.replace('סאיק-','')+' '+t).replace(/_/g,' ')+' באתר iCar'}))]}
 
 /* ---------- insurance claims check ---------- */
 // The insurance companies' clearing house sells a report of past claims. Its site takes no plate in a link, so the number is copied for pasting there.
@@ -499,7 +510,7 @@ function claimsCheck(n){
   b.addEventListener('click',()=>{copyText(n)});
   return[b]}
 
-const pricePanel=(n,yad2)=>el('section',{className:'card price'},el('h3',{textContent:'לפני שקונים'}),...leviApp(n),...yad2,...claimsCheck(n));
+const pricePanel=(n,{link,reviews})=>el('section',{className:'card price'},el('h3',{textContent:'לפני שקונים'}),...leviApp(n),link,...claimsCheck(n),...reviews);
 
 /* ---------- reading a plate from a photo (everything runs on this device) ---------- */
 const READER=(()=>{
@@ -691,6 +702,6 @@ $('instGo').onclick=async()=>{if(HOW){$('how').showModal();return}const e=instal
 $('instX').onclick=()=>{$('inst').hidden=true;localStorage.setItem(INST,Date.now())};
 showInst();
 </script>
-<script src="stats.js?v=1"></script>
+<script src="stats.js?v=2"></script>
 </body>
 </html>

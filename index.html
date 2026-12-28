@@ -382,7 +382,7 @@ async function search(raw){
       hasModel?soft(query(DB.model,key,5)):[],hasModel?soft(query(DB.newPrice,key,5)):[]]);
     if(me!==run)return;
     render({n,car,status,extra,history,owners,recall,model,np});
-    const failed=[[history,'היסטוריה'],[owners,'בעלויות'],[recall,'ריקולים'],[model,'מפרט'],[extra,'וו גרירה'],[np,'מחיר כשהיה חדש']].filter(x=>x[0]===null).map(x=>x[1]);
+    const failed=[[history,'היסטוריה'],[owners,'בעלויות'],[recall,'קריאות שירות'],[model,'מפרט'],[extra,'וו גרירה'],[np,'מחיר כשהיה חדש']].filter(x=>x[0]===null).map(x=>x[1]);
     say(failed.length?'חלק מהמאגרים לא ענו ('+failed.join(', ')+'). אפשר ללחוץ שוב על בדיקה.':'',failed.length>0);
   }catch(e){if(me===run)say(navigator.onLine===false?'אין חיבור לאינטרנט.':'המאגר של משרד התחבורה לא עונה כרגע, אז הרכב לא נבדק. נסו שוב בעוד רגע.',true)}
   finally{if(me===run)$('go').disabled=false}
@@ -404,7 +404,7 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
   const tok=parseDate(car.tokef_dt);
   if(tok){const left=Math.round((new Date(tok.y,tok.m-1,tok.d||1)-today())/864e5);chip(left<0?'רישיון הרכב פג ב-'+dateFmt(car.tokef_dt):left<=45?'רישיון הרכב יפוג ב-'+dateFmt(car.tokef_dt):'רישיון בתוקף עד '+dateFmt(car.tokef_dt),left<0?'bad':left<=45?'warn':'ok')}
   else if(!status||status[2]!=='bad')chip('תוקף רישיון: אין מידע במאגר');
-  if(recall===null)chip('ריקולים: לא נבדק','warn');else if(recall.length)chip(recall.length===1?'ריקול אחד לא בוצע':recall.length+' ריקולים לא בוצעו','bad');else if(status&&/noRecall/.test(status[3]))chip('ריקולים: אין מידע במאגר');else chip('אין ריקול פתוח','ok');
+  if(recall===null)chip('קריאות שירות: לא נבדק','warn');else if(recall.length)chip(recall.length===1?'קריאת שירות אחת לא בוצעה':recall.length+' קריאות שירות לא בוצעו','bad');else if(status&&/noRecall/.test(status[3]))chip('קריאות שירות: אין מידע במאגר');else chip('אין קריאות שירות פתוחות','ok');
   if(history===null)chip('שינויי מבנה, גז וצבע: לא נבדק','warn');else if(!h)chip('שינויי מבנה, גז וצבע: אין מידע במאגר');
   else if(![h.shinui_mivne_ind,h.gapam_ind,h.shnui_zeva_ind].some(yes))chip('לא נרשמו שינויי מבנה, גז או צבע','ok');
   if(h){if(yes(h.shinui_mivne_ind))chip('נרשם שינוי מבנה','bad');if(yes(h.gapam_ind))chip('מותקנת מערכת גז','warn');if(yes(h.shnui_zeva_ind))chip('נרשם שינוי צבע','warn');if(h.mkoriut_nm)chip('מקוריות: '+h.mkoriut_nm,'warn')}
@@ -430,7 +430,7 @@ function render({n,car,status,extra,history,owners,recall,model,np}){
     own.length?el('h4',{textContent:'בעלויות, מהחדשה לישנה'}):null,own.length?el('ol',{className:'own'},...own.map((o,i)=>{const nth=whole&&o.baalut!=='סוחר'?own.slice(i).filter(x=>x.baalut!=='סוחר').length:0,end=i?months(own[i-1].baalut_dt):status&&status[2]==='bad'?null:today().getFullYear()*12+today().getMonth()+1;
       return el('li',{},el('b',{textContent:(o.baalut||'לא צוין')+(nth?' · יד '+nth:'')}),el('span',{textContent:'מ-'+dateFmt(o.baalut_dt)+(end===null?'':' · '+spanText(end-months(o.baalut_dt)))}))})):para(owners===null?'מאגר הבעלויות לא ענה, נסו שוב.':noData?'משרד התחבורה מפרסם היסטוריית בעלויות רק לרכבים פרטיים שעלו לכביש משנת 2017 ואילך.':'לא נמצאה במאגר משרד התחבורה היסטוריית בעלויות לרכב זה.'),
     own.length&&!whole?para('ייתכן שחסרות בעלויות ישנות.'):null);
-  const rec=recall&&recall.length?section('ריקולים שלא בוצעו',...recall.map(r=>el('div',{className:'rec'},el('b',{textContent:[r.SUG_TAKALA,r.SUG_RECALL].filter(Boolean).join(' · ')}),el('p',{textContent:r.TEUR_TAKALA||''}),para('נפתח ב-'+dateFmt(r.TAARICH_PTICHA)+' · מספר '+r.RECALL_ID)))):null;
+  const rec=recall&&recall.length?section('קריאות שירות שלא בוצעו',...recall.map(r=>el('div',{className:'rec'},el('b',{textContent:[r.SUG_TAKALA,r.SUG_RECALL].filter(Boolean).join(' · ')}),el('p',{textContent:r.TEUR_TAKALA||''}),para('(ריקול) נפתח ב-'+dateFmt(r.TAARICH_PTICHA)+' · מספר '+r.RECALL_ID)))):null;
   const on=v=>v===1||v==='1',newPrice=(np||[]).map(r=>+r.mehir).filter(x=>x>0),lo=Math.min(...newPrice),hi=Math.max(...newPrice);
   const safety=[['bakarat_yatzivut_ind','בקרת יציבות'],['matzlemat_reverse_ind','מצלמת רוורס'],['bakarat_stiya_menativ_ind','התראת סטייה מנתיב'],['nitur_merhak_milfanim_ind','ניטור מרחק מלפנים'],['bakarat_shyut_adaptivit_ind','בקרת שיוט אדפטיבית'],['zihuy_beshetah_nistar_ind','זיהוי בשטח מת'],['zihuy_holchey_regel_ind','זיהוי הולכי רגל'],['halon_bagg_ind','חלון גג'],['galgaley_sagsoget_kala_ind','חישוקי סגסוגת']].filter(([k])=>on(m[k])).map(x=>x[1]);
   const left=el('div',{className:'stack'},...[rec,kmCard,hist,
@@ -506,7 +506,7 @@ function reviewsLink(make,title){
 /* ---------- insurance claims check ---------- */
 // The insurance companies' clearing house sells a report of past claims. Its site takes no plate in a link, so the number is copied for pasting there.
 function claimsCheck(n){
-  const b=el('a',{className:'btn levi alt claims',href:'https://infocar.co.il/',target:'_blank',rel:'noopener noreferrer'},'בדיקת עבר ביטוחי',el('small',{textContent:'בדיקת סליקה של חברות הביטוח'}));
+  const b=el('a',{className:'btn levi alt claims',href:'https://infocar.co.il/',target:'_blank',rel:'noopener noreferrer'},'עבר ביטוחי',el('small',{textContent:'בדיקת סליקה של חברות הביטוח'}));
   b.addEventListener('click',()=>{copyText(n)});
   return[b]}
 
